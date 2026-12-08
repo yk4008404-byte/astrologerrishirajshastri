@@ -3,25 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji - Vedic Astrology & Personal Consultation</title>
-  <meta name="description" content="पंडित ऋषिराज शास्त्री जी (+91 91164 87106) - वैदिक ज्योतिष एवं व्यक्तिगत परामर्श। Love Problem Solution, Love Marriage, Husband Wife Disputes & Vashikaran Specialist in India, USA, UK, Canada & Australia." />
-  <meta name="keywords" content="Pandit Rishiraj Shastri Ji, पंडित ऋषिराज शास्त्री जी, Best Indian Astrologer in USA UK Canada Australia, Love Problem Solution, Love Marriage Specialist, Husband Wife Dispute Solution, Vashikaran Specialist" />
+  <title>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji - Best Indian Astrologer Worldwide</title>
+  <meta name="description" content="पंडित ऋषिराज शास्त्री जी (+91 91164 87106) - वैदिक ज्योतिष एवं व्यक्तिगत परामर्श। Best Indian Astrologer in USA, UK, Canada, Australia, UAE & India for Love Problem Solution, Love Marriage, Husband Wife Disputes & Vashikaran Specialist." />
+  <meta name="keywords" content="Pandit Rishiraj Shastri Ji, पंडित ऋषिराज शास्त्री जी, Best Indian Astrologer in USA, Famous Vedic Astrologer in UK, Love Problem Solution Canada, Vashikaran Specialist Australia, Astrologer in Dubai UAE, Best Love Marriage Specialist in India, Husband Wife Dispute Solution Expert, Get Ex Love Back Astrologer, Online Kundli Reading Worldwide" />
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Pandit Rishiraj Shastri Ji Astrology",
+    "telephone": "+91-91164-87106",
+    "areaServed": ["IN", "US", "GB", "CA", "AU", "AE"],
+    "description": "Authentic Indian Vedic Astrology consultations for love, marriage, family, and career guidance worldwide."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     :root {
-      --royal-maroon: #4A0E17;
-      --deep-navy: #0B132B;
-      --antique-gold: #D4AF37;
-      --gold-light: #F3E5AB;
+      --p-primary: #4A0E17;
+      --p-secondary: #0B132B;
+      --p-accent: #D4AF37;
+      --p-light: #F3E5AB;
       --bg-cream: #FAF6F0;
       --text-dark: #1E1E24;
       --text-muted: #52525E;
-      --wa-green: #25D366;
     }
+
+    /* Har Page Ke Liye Alag Royal Color Theme */
+    body.theme-home { --p-primary: #4A0E17; --p-secondary: #0B132B; --p-accent: #D4AF37; }
+    body.theme-services { --p-primary: #0A3622; --p-secondary: #061E14; --p-accent: #E5C158; }
+    body.theme-about { --p-primary: #0B132B; --p-secondary: #1C2541; --p-accent: #D4AF37; }
+    body.theme-reviews { --p-primary: #24103B; --p-secondary: #11071F; --p-accent: #F59E0B; }
+    body.theme-contact { --p-primary: #3E2723; --p-secondary: #1E120F; --p-accent: #D4AF37; }
 
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
@@ -30,15 +47,16 @@
       background-color: var(--bg-cream);
       color: var(--text-dark);
       line-height: 1.65;
-      padding-bottom: 85px;
+      padding-bottom: 90px;
+      transition: all 0.4s ease;
     }
 
     h1, h2, h3, .royal-font { font-family: 'Cinzel', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', serif; }
 
-    /* Top Info Strip */
+    /* Top Strip */
     .top-strip {
-      background: #060A17;
-      color: var(--gold-light);
+      background: #050811;
+      color: var(--p-light);
       text-align: center;
       padding: 8px 15px;
       font-size: 13px;
@@ -47,7 +65,7 @@
 
     /* Sticky Header */
     header {
-      background: var(--royal-maroon);
+      background: var(--p-primary);
       padding: 12px 4%;
       display: flex;
       justify-content: space-between;
@@ -57,709 +75,218 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      border-bottom: 3px solid var(--antique-gold);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      border-bottom: 3px solid var(--p-accent);
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+      transition: background 0.4s ease;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
+      cursor: pointer;
       color: #fff;
     }
-
-    .brand img {
-      height: 44px;
+    .brand-icon {
       width: 44px;
+      height: 44px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--antique-gold);
-      background: #fff;
-    }
-
-    .brand-text {
-      font-size: 20px;
+      background: linear-gradient(135deg, #D4AF37, #8A6D1C);
+      color: #0B132B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
       font-weight: 800;
+      border: 2px solid #FFF8DC;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
     }
-    .brand-text span { color: var(--antique-gold); display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; }
+    .brand-text { font-size: 20px; font-weight: 800; }
+    .brand-text span { color: var(--p-accent); display: block; font-size: 11px; font-weight: 500; }
 
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 0.3s;
-    }
-    nav a:hover { color: var(--antique-gold); }
-
-    /* Language Switcher */
-    .lang-box {
-      display: flex;
-      background: rgba(0,0,0,0.25);
-      border-radius: 50px;
-      padding: 3px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-    }
-
-    .lang-btn {
+    .nav-menu { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: #fff;
-      padding: 5px 12px;
+      padding: 8px 14px;
       border-radius: 50px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       transition: 0.3s;
     }
-    .lang-btn.active { background: var(--antique-gold); color: #1E1E24; }
-
-    /* Hero Section with Cosmic Twinkle Effect */
-    .hero {
-      background: radial-gradient(circle at top right, #5C111D, #0B132B);
-      color: #fff;
-      text-align: center;
-      padding: 85px 5% 95px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 4px solid var(--antique-gold);
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--p-accent);
+      color: var(--p-accent);
     }
 
-    .stars-layer {
+    .lang-box {
+      display: flex;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50px;
+      padding: 3px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--p-accent); color: #0B132B; }
+
+    /* Hero Banner with Cosmic Stars & Golden Aura Effect */
+    .hero-banner {
+      background: radial-gradient(circle at top right, var(--p-primary), var(--p-secondary));
+      color: #fff;
+      text-align: center;
+      padding: 85px 5% 105px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--p-accent);
+      transition: background 0.5s ease;
+    }
+
+    .cosmic-stars {
       position: absolute;
       inset: 0;
       background-image: 
-        radial-gradient(2px 2px at 30px 40px, #fff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 110px 140px, #F3E5AB, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 220px 80px, #fff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 310px 190px, #D4AF37, rgba(0,0,0,0));
-      background-size: 380px 240px;
-      animation: twinkle 4s infinite alternate ease-in-out;
-      opacity: 0.55;
+        radial-gradient(2px 2px at 40px 50px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 150px, #F3E5AB, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 240px 90px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2.5px 2.5px at 340px 200px, #D4AF37, rgba(0,0,0,0));
+      background-size: 400px 260px;
+      animation: twinkleEffect 4s infinite alternate ease-in-out;
+      opacity: 0.6;
       pointer-events: none;
     }
 
-    @keyframes twinkle {
-      0% { opacity: 0.3; }
-      100% { opacity: 0.75; }
+    .golden-aura {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: pulseAura 5s infinite alternate ease-in-out;
+      pointer-events: none;
     }
 
-    .hero-inner { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; }
+    @keyframes twinkleEffect {
+      0% { opacity: 0.35; transform: scale(1); }
+      100% { opacity: 0.85; transform: scale(1.03); }
+    }
+    @keyframes pulseAura {
+      0% { transform: translateX(-50%) scale(0.9); opacity: 0.5; }
+      100% { transform: translateX(-50%) scale(1.2); opacity: 0.9; }
+    }
 
-    .hero-badge {
+    .hero-inner { position: relative; z-index: 2; max-width: 880px; margin: 0 auto; }
+    .hero-pill {
       display: inline-block;
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--antique-gold);
-      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--p-accent);
+      color: var(--p-light);
       padding: 6px 18px;
       border-radius: 50px;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 18px;
     }
-
-    .hero h1 {
+    .hero-inner h1 {
       font-size: 38px;
       line-height: 1.3;
       margin-bottom: 16px;
-      text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
     }
-    .hero h1 span { color: var(--antique-gold); }
+    .hero-inner h1 span { color: var(--p-accent); }
+    .hero-inner p { font-size: 16.5px; color: #E2E8F0; margin-bottom: 35px; }
 
-    .hero p {
-      font-size: 16.5px;
-      color: #E2E8F0;
-      margin-bottom: 34px;
-    }
-
-    /* Side-by-Side Bouncing Call & WhatsApp Buttons */
+    /* Royal Capsule Side-by-Side Bouncing Call & WhatsApp Buttons */
     .cta-group {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 32px;
+      gap: 35px;
       flex-wrap: wrap;
     }
 
-    .btn-bounce {
+    .btn-royal-bounce {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 32px;
+      gap: 12px;
+      padding: 16px 34px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
       border-radius: 50px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-      animation: bounceBtn 2.2s infinite;
-      transition: transform 0.3s;
+      letter-spacing: 0.4px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.6);
+      animation: royalBounce 2.2s infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
     }
 
-    .btn-call {
-      background: linear-gradient(135deg, #B8860B, #E5C158);
-      color: #0B132B;
+    .btn-call-royal {
+      background: linear-gradient(135deg, #B8860B, #F3D06B, #B8860B);
+      color: #14080A;
       border: 2px solid #FFF8DC;
       animation-delay: 0s;
     }
 
-    .btn-wa {
-      background: linear-gradient(135deg, #128C7E, #25D366);
-      color: #fff;
+    .btn-wa-royal {
+      background: linear-gradient(135deg, #0E7A6D, #25D366, #128C7E);
+      color: #ffffff;
       border: 2px solid #A7F3D0;
       animation-delay: 0.45s;
     }
 
-    .btn-bounce:hover { transform: scale(1.05); }
+    .btn-royal-bounce:hover {
+      transform: scale(1.06);
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.55);
+    }
 
-    @keyframes bounceBtn {
+    @keyframes royalBounce {
       0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-10px); }
+      40% { transform: translateY(-11px); }
       60% { transform: translateY(-5px); }
     }
 
-    /* Trust Stats Bar */
+    /* Multi-Page Sections */
+    .page-view { display: none; animation: fadeSlide 0.45s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .container { max-width: 1260px; margin: 0 auto; padding: 60px 5%; }
 
+    /* Stats Bar */
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 20px;
       background: #fff;
       padding: 28px;
-      border-radius: 16px;
-      margin-top: -95px;
+      border-radius: 18px;
+      margin-top: -55px;
       position: relative;
       z-index: 5;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
-      border: 1.5px solid var(--antique-gold);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+      border: 2px solid var(--p-accent);
       text-align: center;
     }
-    .stat h3 { font-size: 28px; color: var(--royal-maroon); }
+    .stat h3 { font-size: 28px; color: var(--p-primary); }
     .stat p { font-size: 14px; font-weight: 600; color: var(--text-muted); }
 
-    /* Section Headings */
     .sec-head { text-align: center; margin-bottom: 45px; }
-    .sec-tag { color: var(--royal-maroon); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
-    .sec-title { font-size: 32px; color: var(--deep-navy); margin: 8px 0 12px; }
-    .gold-line { width: 85px; height: 3px; background: var(--antique-gold); margin: 0 auto; }
-
-    /* Services Grid with Royal Ornate Gold Frame */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-    }
-
-    .service-card {
-      background: linear-gradient(145deg, #1a060a, #0b132b);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.22), inset 0 0 15px rgba(212, 175, 55, 0.25);
-      border: 3px solid var(--antique-gold);
-      transition: all 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .service-card::before {
-      content: "✦ ❧ ✦";
-      display: block;
-      text-align: center;
-      color: var(--antique-gold);
-      font-size: 12px;
-      letter-spacing: 6px;
-      margin-bottom: 6px;
-    }
-
-    .service-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.45);
-    }
-
-    .service-card img {
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      display: block;
-      border: 4px solid #E5C158;
-      border-radius: 35px 12px 35px 12px;
-      box-shadow: 0 0 18px rgba(229, 193, 88, 0.55);
-      transition: all 0.4s ease;
-      background: linear-gradient(135deg, #2a0a10, #16213e);
-    }
-    .service-card:hover img {
-      border-radius: 12px 35px 12px 35px;
-      transform: scale(1.03);
-    }
-
-    .card-body {
-      padding: 18px 8px 8px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-body h3 { font-size: 19px; color: var(--gold-light); margin-bottom: 8px; }
-    .card-body p { font-size: 14px; color: #E2E8F0; margin-bottom: 18px; }
-
-    .card-btns {
-      display: flex;
-      gap: 12px;
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
-      padding-top: 14px;
-    }
-
-    .c-btn {
-      flex: 1;
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-    .c-call { background: linear-gradient(135deg, #B8860B, #E5C158); color: #0B132B; }
-    .c-call:hover { opacity: 0.9; }
-    .c-wa { background: #128C7E; color: #fff; border: 1px solid var(--wa-green); }
-    .c-wa:hover { background: var(--wa-green); }
-
-    /* About & Reviews Cards */
-    .about-panel {
-      background: var(--deep-navy);
-      color: #fff;
-      border-radius: 20px;
-      padding: 45px 35px;
-      border: 2px solid var(--antique-gold);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 35px;
-      align-items: center;
-    }
-    .about-panel h2 { color: var(--antique-gold); font-size: 28px; margin-bottom: 14px; }
-    .about-panel p { color: #E2E8F0; margin-bottom: 18px; }
-
-    .check-list { list-style: none; display: grid; gap: 12px; }
-    .check-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
-    .check-list span { color: var(--antique-gold); font-weight: bold; }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 25px;
-    }
-    .review-card {
-      background: #fff;
-      padding: 26px;
-      border-radius: 14px;
-      border-left: 4px solid var(--antique-gold);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-    }
-
-    /* SEO Visual Grid & Shapes */
-    .seo-box {
-      background: #EFE9DF;
-      padding: 50px 5%;
-      border-top: 1px solid #DCD0BE;
-    }
-    .seo-visual-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 22px;
-      margin-top: 25px;
-      text-align: center;
-    }
-    .seo-item {
-      background: #fff;
-      padding: 18px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-      transition: transform 0.3s ease;
-    }
-    .seo-item:hover {
-      transform: translateY(-5px);
-      border-color: var(--antique-gold);
-    }
-    .seo-item img {
-      width: 115px;
-      height: 115px;
-      object-fit: cover;
-      margin: 0 auto 12px;
-      display: block;
-      border: 3px solid var(--antique-gold);
-      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-      background: #1a060a;
-    }
-    .shape-round { border-radius: 50%; }
-    .shape-arch { border-radius: 60px 60px 10px 10px; }
-    .shape-hex { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%); border: none !important; }
-
-    .seo-item h5 {
-      font-size: 13.5px;
-      color: var(--royal-maroon);
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    /* Footer & Sticky Bottom Bar */
-    footer {
-      background: var(--royal-maroon);
-      color: #F3E5AB;
-      text-align: center;
-      padding: 40px 20px;
-      border-top: 3px solid var(--antique-gold);
-    }
-    footer h3 { color: #fff; margin-bottom: 8px; font-size: 22px; }
-
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(11, 19, 43, 0.96);
-      backdrop-filter: blur(8px);
-      padding: 12px 15px;
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      z-index: 9999;
-      border-top: 2px solid var(--antique-gold);
-    }
-
-    .sticky-btn {
-      flex: 1;
-      max-width: 220px;
-      text-align: center;
-      padding: 12px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      animation: bounceBtn 2s infinite;
-    }
-
-    @media (max-width: 768px) {
-      nav { display: none; }
-      .hero h1 { font-size: 26px; }
-      .cta-group { gap: 14px; }
-      .btn-bounce { padding: 13px 20px; font-size: 14px; }
-      .sticky-bar { gap: 12px; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="top-strip">
-    📞 +91 91164 87106 • सुबह 8 बजे – रात 10 बजे • Worldwide Vedic Consultations: India • USA • UK • Canada • Australia • UAE
-  </div>
-
-  <header>
-    <a href="#" class="brand">
-      <img src="pandit-kalidas-logo.png" alt="Pandit Rishiraj Shastri Ji Logo" onerror="this.style.display='none'">
-      <div class="brand-text">
-        पंडित ऋषिराज शास्त्री जी
-        <span>Pandit Rishiraj Shastri Ji • Vedic Astrology</span>
-      </div>
-    </a>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="lang-box">
-      <button class="lang-btn active" onclick="setLang('hi', this)">हिन्दी</button>
-      <button class="lang-btn" onclick="setLang('en', this)">English</button>
-      <button class="lang-btn" onclick="setLang('pa', this)">ਪੰਜਾਬੀ</button>
-    </div>
-  </header>
-
-  <section id="home" class="hero">
-    <div class="stars-layer"></div>
-    <div class="hero-inner">
-      <div class="hero-badge" data-hi="वैदिक ज्योतिष एवं व्यक्तिगत परामर्श • 100% गोपनीय" data-en="Vedic Astrology & Personal Consultation • 100% Confidential" data-pa="ਵੈਦਿਕ ਜੋਤਿਸ਼ ਅਤੇ ਨਿੱਜੀ ਸਲਾਹ • 100% ਗੁਪਤ">वैदिक ज्योतिष एवं व्यक्तिगत परामर्श • 100% गोपनीय</div>
-      <h1 data-hi="पंडित ऋषिराज शास्त्री जी से पाएं जीवन की हर समस्या का <span>सटीक वैदिक समाधान</span>" data-en="Restore Love, Peace & Clarity With <span>Pandit Rishiraj Shastri Ji</span>" data-pa="ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਤੋਂ ਪਾਓ ਜੀਵਨ ਦੀ ਹਰ ਸਮੱਸਿਆ ਦਾ <span>ਸਹੀ ਵੈਦਿਕ ਹੱਲ</span>">पंडित ऋषिराज शास्त्री जी से पाएं जीवन की हर समस्या का <span>सटीक वैदिक समाधान</span></h1>
-      <p data-hi="हर व्यक्ति की परिस्थिति अलग होती है—इसलिए परामर्श की शुरुआत आपकी बात ध्यान से सुनने और जन्म कुंडली के सटीक विश्लेषण से होती है। भारत और विदेश (USA, UK, Canada, Australia) में उपलब्ध।" data-en="Every individual's situation is unique—our consultation begins by listening carefully to your concern and analyzing your birth chart for clear, practical Vedic remedies across India, USA, UK, Canada & Australia." data-pa="ਹਰ ਵਿਅਕਤੀ ਦੀ ਸਥਿਤੀ ਵੱਖਰੀ ਹੁੰਦੀ ਹੈ—ਇਸ ਲਈ ਸਲਾਹ ਦੀ ਸ਼ੁਰੂਆਤ ਤੁਹਾਡੀ ਗੱਲ ਧਿਆਨ ਨਾਲ ਸੁਣਨ ਅਤੇ ਕੁੰਡਲੀ ਦੇ ਸਹੀ ਵਿਸ਼ਲੇਸ਼ਣ ਨਾਲ ਹੁੰਦੀ ਹੈ।">हर व्यक्ति की परिस्थिति अलग होती है—इसलिए परामर्श की शुरुआत आपकी बात ध्यान से सुनने और जन्म कुंडली के सटीक विश्लेषण से होती है। भारत और विदेश (USA, UK, Canada, Australia) में उपलब्ध।</p>
-      
-      <div class="cta-group">
-        <a href="tel:+919116487106" class="btn-bounce btn-call">☎ Call Now: +91 91164 87106</a>
-        <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20व्यक्तिगत%20ज्योतिष%20परामर्श%20चाहिए।" target="_blank" class="btn-bounce btn-wa">💬 WhatsApp पर बात करें</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="container" style="padding-bottom: 20px;">
-    <div class="stats-bar">
-      <div class="stat"><h3>15+ Years</h3><p>वैदिक ज्योतिष अनुभव</p></div>
-      <div class="stat"><h3>14,500+</h3><p>संतुष्ट क्लाइंट्स (भारत एवं विदेश)</p></div>
-      <div class="stat"><h3>100%</h3><p>पूर्ण गोपनीयता एवं विश्वास</p></div>
-      <div class="stat"><h3>8 AM - 10 PM</h3><p>सीधा कॉल एवं व्हाट्सएप परामर्श</p></div>
-    </div>
-  </div>
-
-  <section id="services" class="container">
-    <div class="sec-head">
-      <span class="sec-tag">Specialized Vedic Guidance</span>
-      <h2 class="sec-title">पंडित ऋषिराज शास्त्री जी की प्रमुख सेवाएं</h2>
-      <div class="gold-line"></div>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <img src="Love.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='Love.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='Love.jpg.jpg';}else if(this.dataset.t==2){this.dataset.t=3;this.src='Love.jpg.jpeg';}" alt="Love Problem Solution">
-        <div class="card-body">
-          <div>
-            <h3>01. Love Problem Solution</h3>
-            <p>रिश्तों में गलतफहमी, दूरी या विश्वास की कमी को दूर करने के लिए जन्म कुंडली आधारित सटीक वैदिक उपाय और मार्गदर्शन।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Love%20Problem%20Solution%20के%20लिए%20बात%20करनी%20है।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="love marraige.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='love marraige.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='love marraige.jpg.jpg';}" alt="Love Marriage Specialist">
-        <div class="card-body">
-          <div>
-            <h3>02. Love Marriage Specialist</h3>
-            <p>प्रेम विवाह में परिवार की असहमति, ग्रह बाधा या देरी को दूर कर मनचाहे जीवनसाथी से विवाह के लिए शांतिपूर्ण समाधान।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Love%20Marriage%20के%20लिए%20परामर्श%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="Husband.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='Husband.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='Husband.jpg.jpg';}" alt="Husband Wife Disputes">
-        <div class="card-body">
-          <div>
-            <h3>03. Husband Wife Disputes</h3>
-            <p>वैवाहिक जीवन में लगातार तनाव, मनमुटाव और अलगाव की स्थिति को समाप्त कर घर में पुनः प्रेम और शांति स्थापित करें।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Husband%20Wife%20Dispute%20के%20लिए%20सहायता%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="ex love.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='ex love.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='ex love.jpg.jpg';}" alt="Get Your Ex Love Back">
-        <div class="card-body">
-          <div>
-            <h3>04. Get Your Ex Love Back</h3>
-            <p>ब्रेकअप या अचानक आई दूरी के बाद अपने खोए हुए प्यार और संवाद को सकारात्मक वैदिक उपायों से पुनः जीवन में वापस लाएं।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Get%20Ex%20Love%20Back%20के%20लिए%20मार्गदर्शन%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="Vashikaran.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='Vashikaran.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='Vashikaran.jpg.jpg';}" alt="Vashikaran Specialist">
-        <div class="card-body">
-          <div>
-            <h3>05. Vashikaran Specialist</h3>
-            <p>आपसी आकर्षण, भावनात्मक सामंजस्य और रिश्तों की जटिल बाधाओं को दूर करने के लिए शास्त्रोक्त एवं सात्विक वैदिक उपाय।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Vashikaran%20Specialist%20परामर्श%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="Bussiness.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='Bussiness.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='Bussiness.jpg.jpg';}" alt="Business & Career Advice">
-        <div class="card-body">
-          <div>
-            <h3>06. Business & Career Advice</h3>
-            <p>व्यापार में घाटा, नौकरी में अस्थिरता या विदेश यात्रा (Abroad Settlement) में आ रही रुकावटों का ग्रह-दशा अनुसार सटीक उपाय।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Business%20और%20Career%20के%20लिए%20सलाह%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="black magic.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='black magic.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='black magic.jpg.jpg';}" alt="Negative Energy & Evil Eye Removal">
-        <div class="card-body">
-          <div>
-            <h3>07. Negative Energy & Evil Eye Removal</h3>
-            <p>अचानक आने वाली बाधाओं, मानसिक अशांति और नकारात्मक ऊर्जा (नज़र दोष) से घर व व्यापार की वैदिक रक्षा कवच द्वारा शुद्धि।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Negative%20Energy%20Removal%20के%20लिए%20बात%20करनी%20है।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="extra affair.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='extra affair.jpg.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='extra affair.jpg.jpg';}" alt="Extra Marital Affair Guidance">
-        <div class="card-body">
-          <div>
-            <h3>08. Extra Marital Affair Guidance</h3>
-            <p>किसी तीसरे व्यक्ति के हस्तक्षेप से अपने वैवाहिक जीवन को सुरक्षित रखें और रिश्ते में पुनः विश्वास व समर्पण मजबूत करें।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20व्यक्तिगत%20वैवाहिक%20परामर्श%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="child.jpg.png" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='child.jpg.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='child.jpg';}" alt="Childlessness & Family Blessings">
-        <div class="card-body">
-          <div>
-            <h3>09. Childlessness & Family Blessings</h3>
-            <p>संतान सुख में हो रही देरी से उत्पन्न मानसिक तनाव को दूर करने हेतु कुंडली विश्लेषण और पारंपरिक वैदिक अनुष्ठान मार्गदर्शन।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20संतान%20सुख%20संबंधी%20परामर्श%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
-        <img src="family.jpg.png" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='family.jpg.jpg';}else if(this.dataset.t==1){this.dataset.t=2;this.src='family.jpg';}" alt="Family & Property Disputes">
-        <div class="card-body">
-          <div>
-            <h3>10. Family & Property Disputes</h3>
-            <p>पारिवारिक कलह, गृह क्लेश और पैतृक संपत्ति विवादों को शांतिपूर्ण ढंग से सुलझाने के लिए सटीक ज्योतिषीय मार्गदर्शन।</p>
-          </div>
-          <div class="card-btns">
-            <a href="tel:+919116487106" class="c-btn c-call">☎ Call Now</a>
-            <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20Family%20Dispute%20के%20लिए%20सहायता%20चाहिए।" target="_blank" class="c-btn c-wa">💬 WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="container">
-    <div class="about-panel">
-      <div>
-        <h2>पंडित ऋषिराज शास्त्री जी के बारे में</h2>
-        <p>पारंपरिक भारतीय ज्योतिष शास्त्र और जन्म कुंडली विश्लेषण में 15+ वर्षों के गहन अनुभव के साथ, पंडित ऋषिराज शास्त्री जी हर व्यक्ति की समस्या को धैर्यपूर्वक सुनकर सरल, सात्विक और प्रभावशाली समाधान प्रदान करते हैं।</p>
-        <p>चाहे आप भारत में हों या USA, UK, Canada, Australia या UAE में—आपकी गोपनीयता और सम्मान हमारी सर्वोच्च प्राथमिकता है।</p>
-        <div class="cta-group" style="justify-content: flex-start; margin-top: 20px;">
-          <a href="tel:+919116487106" class="btn-bounce btn-call">☎ Direct Call</a>
-          <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मैं%20परामर्श%20बुक%20करना%20चाहता%20हूँ।" target="_blank" class="btn-bounce btn-wa">💬 WhatsApp Chat</a>
-        </div>
-      </div>
-      <div>
-        <ul class="check-list">
-          <li><span>✔</span> <strong>100% गोपनीय बातचीत:</strong> आपकी व्यक्तिगत जानकारी और समस्या पूरी तरह सुरक्षित रहती है।</li>
-          <li><span>✔</span> <strong>सटीक कुंडली एवं ग्रह विश्लेषण:</strong> जन्म तिथि, समय और स्थान के आधार पर गहराई से गणना।</li>
-          <li><span>✔</span> <strong>सरल एवं व्यावहारिक उपाय:</strong> बिना किसी अनावश्यक भय के शास्त्रोक्त समाधान।</li>
-          <li><span>✔</span> <strong>इंटरनेशनल टाइम-ज़ोन सुविधा:</strong> विदेश में रहने वाले क्लाइंट्स के लिए फोन और व्हाट्सएप कॉल उपलब्ध।</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews" class="container">
-    <div class="sec-head">
-      <span class="sec-tag">Client Experiences</span>
-      <h2 class="sec-title">देश-विदेश के संतुष्ट क्लाइंट्स के अनुभव</h2>
-      <div class="gold-line"></div>
-    </div>
-
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div style="color:#F59E0B; font-size:18px; margin-bottom:8px;">★★★★★</div>
-        <p>"टोरंटो में हमारे वैवाहिक जीवन में बहुत तनाव चल रहा था। पंडित ऋषिराज शास्त्री जी ने हमारी कुंडली देखकर बहुत ही सरल उपाय बताए, जिससे कुछ ही हफ्तों में घर में शांति लौट आई।"</p>
-        <p style="margin-top:12px; font-weight:700; color:var(--royal-maroon);">— प्रिया एवं करण शर्मा (Toronto, Canada)</p>
-      </div>
-      <div class="review-card">
-        <div style="color:#F59E0B; font-size:18px; margin-bottom:8px;">★★★★★</div>
-        <p>"परिवार की असहमति के कारण हमारी लव मैरिज में दो साल से रुकावट आ रही थी। शास्त्री जी के मार्गदर्शन से दोनों परिवार खुशी-खुशी मान गए।"</p>
-        <p style="margin-top:12px; font-weight:700; color:var(--royal-maroon);">— रोहन मेहता (London, UK)</p>
-      </div>
-      <div class="review-card">
-        <div style="color:#F59E0B; font-size:18px; margin-bottom:8px;">★★★★★</div>
-        <p>"शास्त्री जी बहुत शांत स्वभाव से पूरी बात सुनते हैं और बिना डराए सही रास्ता दिखाते हैं। मेरे व्यापार की रुकावटें दूर करने में उनकी सलाह बहुत काम आई।"</p>
-        <p style="margin-top:12px; font-weight:700; color:var(--royal-maroon);">— विक्रम पटेल (New Jersey, USA)</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="seo-box">
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <h4 class="royal-font" style="color: var(--royal-maroon); font-size: 22px; text-align: center;">Top Consultation Specialties & Worldwide SEO Hubs</h4>
-      
-      <div class="seo-visual-grid">
-        <div class="seo-item">
-          <img src="seo-global.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-global.jpg.jpeg';}" alt="Best Indian Astrologer in USA, UK & Canada" class="shape-round">
-          <h5>Best Indian Astrologer in USA, UK & Canada</h5>
-        </div>
-        <div class="seo-item">
-          <img src="seo-love.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-love.jpg.jpeg';}" alt="Love Marriage & Relationship Specialist" class="shape-round">
-          <h5>Love Marriage & Relationship Specialist</h5>
-        </div>
-        <div class="seo-item">
-          <img src="seo-marriage.jpg.jpeg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-marriage.jpg';}" alt="Online Kundli & Horoscope Reading" class="shape-arch">
-          <h5>Online Kundli & Horoscope Reading</h5>
-        </div>
-        <div class="seo-item">
-          <img src="seo-family.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-family.jpg.jpeg';}" alt="Husband Wife Dispute Solution" class="shape-round">
-          <h5>Husband Wife Dispute Solution</h5>
-        </div>
-        <div class="seo-item">
-          <img src="seo-spiritual.jpg" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-spiritual.jpg.jpeg';}" alt="Vashikaran and Negative Energy Removal" class="shape-hex">
-          <h5>Vashikaran & Negative Energy Removal</h5>
-        </div>
-        <div class="seo-item">
-          <img src="seo-career.jpg." onerror="if(!this.dataset.t){this.dataset.t=1;this.src='seo-career.jpg';}" alt="Business, Career & Abroad Settlement" class="shape-arch">
-          <h5>Business, Career & Abroad Settlement</h5>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <h3>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</h3>
-    <p>सीधा परामर्श (Call & WhatsApp): <strong>+91 91164 87106</strong> • समय: सुबह 8 बजे – रात 10 बजे</p>
-    <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">© 2026 Pandit Rishiraj Shastri Ji. All Rights Reserved.</p>
-  </footer>
-
-  <div class="sticky-bar">
-    <a href="tel:+919116487106" class="sticky-btn btn-call">☎ Call Now</a>
-    <a href="https://wa.me/919116487106?text=नमस्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20परामर्श%20चाहिए।" target="_blank" class="sticky-btn btn-wa">💬 WhatsApp पर बात करें</a>
-  </div>
-
-  <script>
-    function setLang(lang, btn) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-        el.innerHTML = el.getAttribute('data-' + lang);
-      });
-    }
-  </script>
-</body>
-</html>
+    .sec-tag { color: var(--p-primary); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
