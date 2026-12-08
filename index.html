@@ -28,6 +28,22 @@
 .keywords li:before{content:counter(kw,"decimal-leading-zero");position:absolute;left:4px;top:7px;color:#2b170b;background:linear-gradient(135deg,#f5dfa5,#b9873e);border:1px solid #ffe7ad;border-radius:5px;padding:2px 6px;font-weight:800;box-shadow:0 2px 7px #0004}
 @media(max-width:640px){.service img{height:185px}.service:after{font-size:11px;padding:4px 12px}.seo-card img{height:160px}.seo-card:nth-child(1) img{width:155px;height:155px}.keywords{columns:1}}
 
+
+/* Matching equal-size royal Call + WhatsApp buttons */
+.actions{display:flex;flex-wrap:nowrap;gap:12px;width:min(100%,560px)}
+.actions .pill{flex:1 1 0;min-width:0;min-height:52px;padding:12px 14px;white-space:normal;text-align:center;line-height:1.25;gap:4px;animation:buttonBob 3.6s ease-in-out infinite,buttonGlow 3.2s ease-in-out infinite;position:relative;overflow:hidden}
+.actions .call,.sticky .call{background:linear-gradient(115deg,#B8860B,#F3D06B);color:#fff;border:1px solid #fff0bc;text-shadow:0 1px 2px #684500;box-shadow:0 0 12px #d8b56a66}
+.actions .wa,.sticky .wa{background:linear-gradient(115deg,#0E7A6D,#25D366);color:#fff;border:1px solid #b9ffd1;box-shadow:0 0 12px #25d36655}
+.actions .pill:after,.sticky a:after{content:"";position:absolute;top:-60%;left:-45%;width:35%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff88,transparent);animation:buttonShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes buttonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes buttonGlow{0%,100%{filter:brightness(1);box-shadow:0 0 9px #d8b56a55}50%{filter:brightness(1.09);box-shadow:0 0 19px #f5dfaa88}}
+@keyframes buttonShine{0%,65%{left:-50%}100%{left:130%}}
+.sticky{gap:10px}
+.sticky a{position:relative;overflow:hidden;flex:1 1 0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.2;padding:10px 8px;animation:buttonBob 3.6s ease-in-out infinite,buttonGlow 3.2s ease-in-out infinite}
+.sticky a:nth-child(2){animation-delay:.35s}
+@media(max-width:640px){.actions{width:100%;gap:8px}.actions .pill{font-size:10px;padding:11px 7px;min-height:50px}.sticky{gap:7px;padding:8px 3%}.sticky a{font-size:10px;padding:9px 5px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.actions .pill,.sticky a,.actions .pill:after,.sticky a:after{animation:none}}
+
 </style></head>
 <body data-theme="home"><div class="stars"></div>
 <header><div class="wrap head"><a class="brand" href="#home"><img src="pandit-rishiraj shashtri-logo.png" alt="Pandit Rishiraj Shastri Ji logo"><span><b>पंडित ऋषिराज शास्त्री जी</b><small>PANDIT RISHIRAJ SHASTRI JI</small></span></a><nav><button class="active" data-tab="home" data-i="navHome">Home</button><button data-tab="services" data-i="navServices">Services</button><button data-tab="about" data-i="navAbout">About</button><button data-tab="reviews" data-i="navReviews">Reviews & FAQ</button><button data-tab="contact" data-i="navContact">Contact & SEO</button></nav><div class="langs"><button class="active" data-lang="hi">हिंदी</button><button data-lang="en">EN</button><button data-lang="pa">ਪੰਜਾਬੀ</button></div></div></header>
@@ -38,39 +54,39 @@
 <section class="section" id="why"><div class="wrap"><div class="heading"><small>WHY CONNECT WITH US</small><h2 data-i="whyTitle">हमें क्यों संपर्क करें?</h2><p data-i="whyIntro">आपकी बात ध्यान से सुनना और स्पष्ट, सम्मानजनक संवाद करना हमारी प्राथमिकता है।</p></div><div class="features" id="features"></div></div></section>
 <section class="section" id="about"><div class="wrap split"><div class="om">ॐ</div><div class="copy"><div class="eyebrow">ABOUT PANDIT JI</div><h2 data-i="aboutTitle">पंडित ऋषिराज शास्त्री जी</h2><p data-i="aboutText">अपनी चिंता और प्रश्न साझा करें। बातचीत को सम्मान, संवेदनशीलता और गोपनीयता के साथ लिया जाता है। हर व्यक्ति की परिस्थिति अलग होती है, इसलिए पहले आपकी बात समझना महत्वपूर्ण है।</p><div class="note" data-i="aboutNote">सही निर्णय लेने के लिए जानकारी, धैर्य और विवेक महत्वपूर्ण हैं।</div><div class="actions"><a class="pill call" href="tel:+919116487106">☎ +91 91164 87106</a><a class="pill wa" href="https://wa.me/919116487106" target="_blank">WhatsApp</a></div></div></div></section>
 <section class="section" id="process"><div class="wrap"><div class="heading"><small>SIMPLE & PRIVATE</small><h2 data-i="processTitle">कार्य प्रक्रिया</h2><p data-i="processIntro">परामर्श के लिए तीन सरल चरण।</p></div><div class="steps"><article class="tile"><strong>01</strong><h3 data-i="step1">अपनी बात साझा करें</h3><p data-i="step1p">Call या WhatsApp पर अपने प्रश्न के बारे में बताएं।</p></article><article class="tile"><strong>02</strong><h3 data-i="step2">विषय पर बातचीत करें</h3><p data-i="step2p">आपकी परिस्थिति समझकर उपलब्ध जानकारी साझा की जाएगी।</p></article><article class="tile"><strong>03</strong><h3 data-i="step3">आगे का निर्णय लें</h3><p data-i="step3p">समझदारी से अपने विकल्पों पर विचार करें।</p></article></div></div></section>
-<section class="section" id="reviews"><div class="wrap"><div class="heading"><small>CLIENT EXPERIENCE</small><h2 data-i="reviewsTitle">ग्राहक अनुभव एवं FAQ</h2><p data-i="reviewsIntro">वास्तविक ग्राहक समीक्षाएँ उपलब्ध होने पर यहाँ प्रकाशित करें।</p></div><div class="reviews"><article class="tile review"><div class="stars5">★★★★★</div><p data-i="reviewText">यहाँ वास्तविक ग्राहक की समीक्षा जोड़ें। नाम या पहचान केवल ग्राहक की अनुमति से प्रकाशित करें।</p><small>REVIEW SPACE 01 · VERIFIED REVIEW</small></article><article class="tile review"><div class="stars5">★★★★★</div><p data-i="reviewText">यहाँ वास्तविक ग्राहक की समीक्षा जोड़ें। नाम या पहचान केवल ग्राहक की अनुमति से प्रकाशित करें।</p><small>REVIEW SPACE 02 · VERIFIED REVIEW</small></article><article class="tile review"><div class="stars5">★★★★★</div><p data-i="reviewText">यहाँ वास्तविक ग्राहक की समीक्षा जोड़ें। नाम या पहचान केवल ग्राहक की अनुमति से प्रकाशित करें।</p><small>REVIEW SPACE 03 · VERIFIED REVIEW</small></article></div><div class="faq"><details><summary data-i="faq1q">परामर्श के लिए कैसे संपर्क करें?</summary><p data-i="faq1a">Call या WhatsApp बटन दबाकर अपनी बात साझा करें।</p></details><details><summary data-i="faq2q">क्या मेरी जानकारी गोपनीय रखी जाएगी?</summary><p data-i="faq2a">कृपया केवल आवश्यक जानकारी साझा करें। आपकी बात को सम्मान के साथ लिया जाएगा।</p></details><details><summary data-i="faq3q">क्या ऑनलाइन संपर्क कर सकते हैं?</summary><p data-i="faq3a">हाँ, आप फोन या WhatsApp से संपर्क कर सकते हैं।</p></details><details><summary data-i="faq4q">क्या परिणाम की गारंटी दी जाती है?</summary><p data-i="faq4a">नहीं। किसी भी व्यक्तिगत परिस्थिति या परिणाम की गारंटी नहीं दी जाती।</p></details></div></div></section>
+<section class="section" id="reviews"><div class="wrap"><div class="heading"><small>CLIENT EXPERIENCE</small><h2 data-i="reviewsTitle">ग्राहक अनुभव एवं FAQ</h2><p data-i="reviewsIntro">वास्तविक ग्राहक समीक्षाएँ उपलब्ध होने पर यहाँ प्रकाशित करें।</p></div><div class="reviews">
+<article class="tile review"><div class="stars5">✦ TORONTO · CANADA</div><h3>Relationship & Family Guidance</h3><p>Illustrative consultation focus: discussing relationship concerns, family communication and practical next steps with care and discretion.</p><small>EXAMPLE TOPIC · NOT A VERIFIED CLIENT TESTIMONIAL</small></article>
+<article class="tile review"><div class="stars5">✦ LONDON · UK</div><h3>Marriage & Compatibility Discussion</h3><p>Illustrative consultation focus: exploring marriage-related questions, personal expectations and options for a thoughtful conversation.</p><small>EXAMPLE TOPIC · NOT A VERIFIED CLIENT TESTIMONIAL</small></article>
+<article class="tile review"><div class="stars5">✦ NEW JERSEY · USA</div><h3>Career & Personal Direction</h3><p>Illustrative consultation focus: sharing career and personal concerns, clarifying priorities and considering possible next steps.</p><small>EXAMPLE TOPIC · NOT A VERIFIED CLIENT TESTIMONIAL</small></article>
+</div><div class="faq"><details><summary data-i="faq1q">परामर्श के लिए कैसे संपर्क करें?</summary><p data-i="faq1a">Call या WhatsApp बटन दबाकर अपनी बात साझा करें।</p></details><details><summary data-i="faq2q">क्या मेरी जानकारी गोपनीय रखी जाएगी?</summary><p data-i="faq2a">कृपया केवल आवश्यक जानकारी साझा करें। आपकी बात को सम्मान के साथ लिया जाएगा।</p></details><details><summary data-i="faq3q">क्या ऑनलाइन संपर्क कर सकते हैं?</summary><p data-i="faq3a">हाँ, आप फोन या WhatsApp से संपर्क कर सकते हैं।</p></details><details><summary data-i="faq4q">क्या परिणाम की गारंटी दी जाती है?</summary><p data-i="faq4a">नहीं। किसी भी व्यक्तिगत परिस्थिति या परिणाम की गारंटी नहीं दी जाती।</p></details></div></div></section>
 <section class="section" id="contact"><div class="wrap booking"><div class="copy"><div class="eyebrow">START A PRIVATE CONVERSATION</div><h2 data-i="bookingTitle">WhatsApp पर संपर्क करें</h2><p data-i="bookingText">नीचे अपनी जानकारी भरें। बटन दबाने पर आपके संदेश के साथ WhatsApp खुलेगा। कृपया संवेदनशील या अनावश्यक निजी जानकारी साझा न करें।</p><p style="color:var(--gold2);font-weight:700">☎ +91 91164 87106</p><a class="pill call" href="tel:+919116487106">Call Now</a></div><form class="form" id="booking"><label data-i="nameLabel" for="name">आपका नाम</label><input id="name" required placeholder="Name"><label data-i="phoneLabel" for="phone">फोन नंबर</label><input id="phone" type="tel" placeholder="+91"><label data-i="topicLabel" for="topic">परामर्श का विषय</label><select id="topic"><option>Love / Relationship</option><option>Marriage</option><option>Family</option><option>Career / Business</option><option>Spiritual Guidance</option><option>Other</option></select><label data-i="messageLabel" for="message">आपका संदेश</label><textarea id="message" required placeholder="अपनी बात संक्षेप में लिखें"></textarea><button type="submit" data-i="send">WhatsApp पर संदेश भेजें</button></form></div></section>
 <section class="section" id="seo"><div class="wrap"><div class="heading"><small>INFORMATION HUBS</small><h2 data-i="seoTitle">मार्गदर्शन के प्रमुख विषय</h2><p data-i="seoIntro">विभिन्न विषयों पर जानकारी और व्यक्तिगत परामर्श के लिए संपर्क करें।</p></div><div class="seo" id="seoGrid"></div><div class="heading" style="margin-top:50px"><small>SEARCH TOPICS</small><h2 data-i="keywordTitle">लोकप्रिय खोज विषय</h2></div><ol class="keywords" id="keywords" start="1"></ol></div></section>
 </main><footer><div class="wrap"><b>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</b><p>Call / WhatsApp: +91 91164 87106</p><p data-i="disclaimer">यह वेबसाइट सामान्य जानकारी और व्यक्तिगत बातचीत के लिए है। किसी भी परिणाम की गारंटी नहीं दी जाती।</p><p>© <span id="year"></span> Pandit Rishiraj Shastri Ji</p></div></footer><div class="sticky"><a class="call" href="tel:+919116487106">☎ CALL · +91 91164 87106</a><a class="wa" href="https://wa.me/919116487106" target="_blank">◉ WHATSAPP</a></div>
 <script>
-const services=[["Love Problem Solution","प्रेम संबंधों से जुड़े प्रश्नों पर व्यक्तिगत बातचीत।","Love.jpg"],["Love Marriage Specialist","प्रेम विवाह और परिवार से जुड़े विषयों पर मार्गदर्शन।","love marraige.jpg"],["Husband Wife Disputes","दांपत्य और पारिवारिक संवाद से जुड़े प्रश्न।","Husband.jpg"],["Get Your Ex Love Back","पुराने रिश्तों और भावनात्मक उलझनों पर चर्चा।","ex love.jpg"],["Vashikaran Guidance","आध्यात्मिक मान्यताओं से जुड़े प्रश्नों पर जानकारी।","Vashikaran.jpg"],["Business Guidance","व्यवसाय और कामकाज से जुड़े निर्णयों पर चर्चा।","Bussiness.jpg"],["Black Magic Concerns","डर या नकारात्मक अनुभवों पर शांतिपूर्वक बातचीत।","black magic.jpg"],["Extra Marital Affairs","रिश्तों की जटिलताओं और आगे के विकल्पों पर चर्चा।","extra affair.jpg"],["Child & Family Matters","बच्चों और परिवार से जुड़े विषयों पर बातचीत।","child.jpg.png"],["Family Harmony","परिवार में संवाद और सामंजस्य से जुड़े प्रश्न।","family.jpg.png"]];
+const services=[["Love Problem Solution","प्रेम संबंधों से जुड़े प्रश्नों पर व्यक्तिगत बातचीत।","Love.jpg"],["Love Marriage Specialist","प्रेम विवाह और परिवार से जुड़े विषयों पर मार्गदर्शन।","love marraige.jpg"],["Husband Wife Disputes","दांपत्य और पारिवारिक संवाद से जुड़े प्रश्न।","Husband.jpg"],["Get Your Ex Love Back","पुराने रिश्तों और भावनात्मक उलझनों पर चर्चा।","ex love.jpg"],["Vashikaran Specialist","आध्यात्मिक मान्यताओं और व्यक्तिगत चिंताओं पर जानकारीपूर्ण मार्गदर्शन।","Vashikaran.jpg"],["Business & Career Advice","व्यवसाय, करियर और नौकरी से जुड़े निर्णयों पर चर्चा।","Bussiness.jpg"],["Negative Energy & Evil Eye Removal","नकारात्मक अनुभवों और बुरी नज़र से जुड़ी चिंताओं पर संवेदनशील बातचीत।","black magic.jpg"],["Extra Marital Affairs","रिश्तों की जटिलताओं और आगे के विकल्पों पर चर्चा।","extra affair.jpg"],["Childlessness & Family Blessings","परिवार और संतान से जुड़ी चिंताओं पर संवेदनशील बातचीत।","child.jpg.png"],["Family & Property Disputes","परिवार और संपत्ति से जुड़े मतभेदों पर मार्गदर्शन।","family.jpg.png"]];
 const seo=[["International Consultation","अंतरराष्ट्रीय संपर्क और ऑनलाइन परामर्श की जानकारी।","seo-global.jpg"],["Love & Relationship","प्रेम और रिश्तों से जुड़े सामान्य विषय।","seo-love.jpg"],["Marriage Guidance","विवाह और वैवाहिक जीवन से जुड़े प्रश्न।","seo-marriage.jpg.jpeg"],["Family Guidance","परिवार और पारिवारिक संवाद से जुड़े विषय।","seo-family.jpg"],["Spiritual Guidance","आध्यात्मिक मान्यताओं और व्यक्तिगत मार्गदर्शन की जानकारी।","seo-spiritual.jpg"],["Career & Business","करियर, नौकरी और व्यवसाय से जुड़े प्रश्न।","seo-career.jpg"]];
 const feats=[["✧","व्यक्तिगत मार्गदर्शन","आपकी परिस्थिति और विचारों को ध्यान से सुना जाता है।"],["◈","गोपनीय बातचीत","अपनी सुविधा के अनुसार आवश्यक जानकारी ही साझा करें।"],["✦","आसान संपर्क","फोन और WhatsApp के माध्यम से सीधे संपर्क करें।"],["❖","व्यक्तिगत ध्यान","हर व्यक्ति की परिस्थिति अलग होती है।"],["☼","स्पष्ट संवाद","जानकारी और प्रक्रिया को सरल भाषा में समझें।"],["✺","संतुलित दृष्टिकोण","महत्वपूर्ण निर्णय सोच-समझकर लें।"]];
 const keys=[
-"Best Indian Astrologer in USA & Canada",
-"Intercaste Love Marriage Specialist Astrologer",
-"Get Your Ex Love Back – Relationship Guidance",
-"Husband Wife Dispute & Divorce Prevention Guidance",
-"Best Astrologer for Love Problems in India",
-"Love Marriage Consultation for Couples",
-"Online Indian Astrology Consultation Worldwide",
-"Marriage Problem Guidance by Indian Astrologer",
-"Relationship Reconciliation & Compatibility Guidance",
-"Family Dispute and Family Harmony Consultation",
-"Career and Job Problem Astrology Guidance",
-"Business Growth and Business Problem Consultation",
-"Vashikaran Related Spiritual Guidance",
-"Black Magic Concern and Spiritual Guidance",
-"Extra Marital Affair Relationship Counselling Guidance",
-"Child and Family Related Astrology Consultation",
-"Best Astrologer in USA for Indian Clients",
-"Indian Astrologer Online in UK and Canada",
-"Love Problem Specialist Astrologer in Delhi",
-"Love Marriage Astrologer in Mumbai",
-"Husband Wife Relationship Guidance in Punjab",
-"Personal Astrology Consultation on WhatsApp",
-"Pandit Rishiraj Shastri Ji Online Consultation",
-"Trusted Indian Astrology and Spiritual Guidance"
+"Best Indian Astrologer in USA",
+"Famous Vedic Astrologer in UK",
+"Love Problem Solution Astrologer in Canada",
+"Intercaste Love Marriage Specialist",
+"Get Your Ex Love Back Astrologer",
+"Husband Wife Dispute Solution Expert",
+"Positive Vashikaran Specialist",
+"पंडित ऋषिराज शास्त्री जी वैदिक ज्योतिष (+91 91164 87106)",
+"Best Vedic Astrologer for NRIs",
+"Online Indian Astrology Consultation in USA",
+"Love Marriage Astrologer in Australia",
+"Marriage Problem Guidance in Canada",
+"Family Dispute Guidance by Indian Astrologer",
+"Career and Business Astrology Consultation",
+"Black Magic and Evil Eye Concern Guidance",
+"Extra Marital Affair Relationship Guidance",
+"Child and Family Astrology Consultation",
+"Indian Astrologer Online in New Zealand",
+"Vedic Astrology Consultation in London",
+"Pandit Rishiraj Shastri Ji Online Consultation"
 ];
 const wa="919116487106";
 document.getElementById("serviceGrid").innerHTML=services.map((s,i)=>`<article class="service"><img src="${s[2]}" alt="${s[0]}" loading="lazy"><div><small>SERVICE ${String(i+1).padStart(2,"0")}</small><h3>${s[0]}</h3><p>${s[1]}</p><a target="_blank" href="https://wa.me/${wa}?text=${encodeURIComponent("Namaste, I would like to enquire about "+s[0])}">ENQUIRE ON WHATSAPP ↗</a></div></article>`).join("");
