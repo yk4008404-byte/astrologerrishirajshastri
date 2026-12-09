@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</title>
+  <title>पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji - Love &amp; Relationship Specialist</title>
+  <meta name="description" content="पंडित ऋषिराज शास्त्री जी (+91 91164 87106) - Best Love Problem Solution, Intercaste Love Marriage Specialist, Husband Wife Dispute & Get Ex Love Back Expert in USA, UK, Canada, Australia, UAE & India." />
+  <meta name="keywords" content="Pandit Rishiraj Shastri Ji, पंडित ऋषिराज शास्त्री जी, Love Problem Solution Specialist, Intercaste Love Marriage Specialist, Get Your Ex Love Back Expert, Husband Wife Dispute Solution, Vashikaran Specialist Astrologer, Best Indian Astrologer in USA UK Canada Australia" />
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --bg1: #0A0308; --bg2: #280816; --gold: #F5C84C; --txt: #FFFDF7; --dim: #DED6CA; }
@@ -13,7 +15,7 @@
     body.t-reviews { --bg1: #10041C; --bg2: #250B42; }
     body.t-contact { --bg1: #120804; --bg2: #2E150A; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; background: radial-gradient(circle at top, var(--bg2), var(--bg1) 80%); color: var(--txt); padding-bottom: 85px; min-height: 100vh; }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; background: radial-gradient(circle at top, var(--bg2), var(--bg1) 80%); color: var(--txt); padding-bottom: 95px; min-height: 100vh; }
     header { background: #08030A; padding: 12px 4%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1.5px solid rgba(245,200,76,0.4); }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
@@ -21,15 +23,43 @@
     .nav { display: flex; gap: 6px; flex-wrap: wrap; }
     .nav button { background: rgba(255,255,255,0.06); border: 1px solid rgba(245,200,76,0.3); color: #fff; padding: 6px 13px; border-radius: 50px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .nav button.active { background: var(--gold); color: #000; }
+
     .hero { text-align: center; padding: 50px 5% 65px; border-bottom: 1px solid rgba(245,200,76,0.3); }
     .hero h1 { font-family: 'Cinzel', 'Noto Sans Devanagari', serif; font-size: 34px; margin: 14px 0; line-height: 1.3; }
     .hero h1 span { color: var(--gold); }
     .hero p { max-width: 780px; margin: 0 auto 28px; color: var(--dim); }
-    .btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-    .r-btn { min-width: 170px; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; animation: pulse 2.2s infinite; }
-    .b-call { background: linear-gradient(135deg, #F8D568, #C28A1B); color: #14050A; border: 2px solid #FFF8DC; box-shadow: 0 8px 22px rgba(245,200,76,0.45); }
-    .b-wa { background: linear-gradient(135deg, #25D366, #0D7A65); color: #fff; border: 2px solid #A7F3D0; box-shadow: 0 8px 22px rgba(37,211,102,0.4); animation-delay: 0.4s; }
-    @keyframes pulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* Circular Side-by-Side Call & WhatsApp Buttons (Matching Your Photo) */
+    .circle-pair { display: flex; justify-content: center; align-items: center; gap: 65px; margin-top: 15px; }
+    .circle-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s;
+      animation: bounceCircle 2.2s infinite;
+    }
+    .circle-call {
+      background: #0D5C36;
+      border: 3.5px solid #F5C84C;
+      box-shadow: 0 0 22px rgba(245, 200, 76, 0.65);
+    }
+    .circle-wa {
+      background: #25D366;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.65);
+      animation-delay: 0.45s;
+    }
+    .circle-btn:hover { transform: scale(1.1); }
+    @keyframes bounceCircle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    /* Fixed Bottom Left & Right Corner Floating Circles */
+    .float-left { position: fixed; bottom: 18px; left: 18px; z-index: 9999; }
+    .float-right { position: fixed; bottom: 18px; right: 18px; z-index: 9999; }
+
     .sec { display: none; max-width: 1220px; margin: 0 auto; padding: 45px 5%; }
     .sec.active { display: block; }
     .sec-title { text-align: center; font-size: 28px; color: var(--gold); margin-bottom: 30px; }
@@ -39,16 +69,15 @@
     .frame img { width: 100%; height: 210px; object-fit: cover; border-radius: 30px 10px 30px 10px; display: block; border: 2px solid #FFF3B0; }
     .card h3 { color: #FFF5D6; font-size: 19px; margin-bottom: 8px; text-align: center; }
     .card p { color: var(--dim); font-size: 14px; margin-bottom: 16px; text-align: center; }
-    .c-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .c-btns a { text-align: center; padding: 10px; border-radius: 50px; font-weight: 800; font-size: 13.5px; text-decoration: none; }
+    .c-btns { display: flex; justify-content: center; gap: 35px; padding-top: 6px; }
+    .c-circle { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
     .seo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; margin-top: 25px; }
     .seo-box { background: rgba(255,255,255,0.04); border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px 12px; text-align: center; }
     .seo-box img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 0 18px rgba(245,200,76,0.45); margin: 0 auto 12px; display: block; }
     .kw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 25px; }
     .kw-grid div { background: rgba(255,255,255,0.05); border-left: 4px solid var(--gold); padding: 10px 14px; border-radius: 10px; font-size: 13.5px; }
     .box { background: rgba(255,255,255,0.05); border: 1px solid rgba(245,200,76,0.35); padding: 22px; border-radius: 16px; }
-    .bottom { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(8,3,10,0.95); padding: 10px 14px; display: flex; justify-content: center; gap: 14px; border-top: 1.5px solid var(--gold); z-index: 999; }
-    .bottom a { flex: 1; max-width: 200px; text-align: center; padding: 12px; border-radius: 50px; font-weight: 800; font-size: 15px; text-decoration: none; }
   </style>
 </head>
 <body class="t-home">
@@ -58,7 +87,7 @@
       <div class="om-icon" id="omFallback">ॐ</div>
       <div>
         <strong style="font-size:18px; display:block;">पंडित ऋषिराज शास्त्री जी</strong>
-        <span style="font-size:11px; color:var(--gold);">Pandit Rishiraj Shastri Ji • Vedic Astrology</span>
+        <span style="font-size:11px; color:var(--gold);">Pandit Rishiraj Shastri Ji • Love &amp; Relationship Specialist</span>
       </div>
     </div>
     <div class="nav">
@@ -71,100 +100,92 @@
   </header>
 
   <section class="hero">
-    <div style="color:var(--gold); font-size:13px; font-weight:700;">✨ 15+ वर्षों का वैदिक अनुभव • 100% गोपनीय परामर्श</div>
-    <h1>पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का सटीक वैदिक समाधान</span></h1>
-    <p>प्यार में रुकावट, इंटरकास्ट लव मैरिज, पति-पत्नी अनबन, तलाक की स्थिति या कारोबार में घाटा — भारत और विदेश (USA, UK, Canada, Australia, UAE) में घर बैठे सीधा जुड़ें।</p>
-    <div class="btns">
-      <a href="tel:+919116487106" class="r-btn b-call">☎ Call Now</a>
-      <a href="https://wa.me्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20परामर्श%20चाहिए।" target="_blank" class="r-btn b-wa">💬 WhatsApp</a>
+    <div style="color:var(--gold); font-size:13px; font-weight:700;">✨ 15+ वर्षों का अनुभव • 100% गोपनीय और पक्का समाधान</div>
+    <h1>पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का तुरंत और सटीक समाधान</span></h1>
+    <p>प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन या कारोबार में घाटा — भारत और विदेश (USA, UK, Canada, Australia, UAE) में घर बैठे सीधा जुड़ें।</p>
+    <div class="circle-pair">
+      <a href="tel:+919116487106" class="circle-btn circle-call" title="Call Now">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+      </a>
+      <a href="https://wa.me्ते%20पंडित%20ऋषिराज%20शास्त्री%20जी,%20मुझे%20अपनी%20समस्या%20के%20समाधान%20के%20लिए%20बात%20करनी%20है।" target="_blank" class="circle-btn circle-wa" title="WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+      </a>
     </div>
   </section>
 
   <div id="home" class="sec active">
-    <h2 class="sec-title">प्रमुख ज्योतिषीय एवं पारिवारिक सेवाएं</h2>
+    <h2 class="sec-title">प्रमुख समाधान एवं विशेष सेवाएं</h2>
     <div class="grid" id="homeList"></div>
-    <h2 class="sec-title" style="margin-top:50px;">अंतरराष्ट्रीय एवं प्रमुख ज्योतिष केंद्र</h2>
+
+    <h2 class="sec-title" style="margin-top:55px;">अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र</h2>
     <div class="seo-grid">
       <div class="seo-box"><img src="seo-global.jpg" alt="USA UK Canada"><h4>Best Indian Astrologer in USA, UK &amp; Canada</h4></div>
-      <div class="seo-box"><img src="seo-love.jpg" alt="Love Marriage"><h4>Love Marriage &amp; Relationship Specialist</h4></div>
-      <div class="seo-box"><img src="seo-marriage.jpg.jpeg" alt="Kundli Reading"><h4>Online Kundli &amp; Horoscope Reading</h4></div>
-      <div class="seo-box"><img src="seo-family.jpg" alt="Husband Wife Dispute"><h4>Husband Wife Dispute Solution</h4></div>
-      <div class="seo-box"><img src="seo-spiritual.jpg" alt="Negative Energy"><h4>Vashikaran &amp; Negative Energy Removal</h4></div>
-      <div class="seo-box"><img src="seo-career.jpg." alt="Career"><h4>Business, Career &amp; Abroad Settlement</h4></div>
+      <div class="seo-box"><img src="seo-love.jpg" alt="Love Marriage"><h4>Intercaste Love Marriage Specialist</h4></div>
+      <div class="seo-box"><img src="seo-marriage.jpg.jpeg" alt="Get Ex Love Back"><h4>Get Your Ex Love Back Specialist</h4></div>
+      <div class="seo-box"><img src="seo-family.jpg" alt="Husband Wife Dispute"><h4>Husband Wife Dispute &amp; Divorce Solution</h4></div>
+      <div class="seo-box"><img src="seo-spiritual.jpg" alt="Negative Energy"><h4>Positive Vashikaran &amp; Negative Energy Removal</h4></div>
+      <div class="seo-box"><img src="seo-career.jpg." alt="Career"><h4>Business Loss &amp; Abroad Settlement Solution</h4></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin:55px 0;">
+      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:28px;">15+ वर्ष</h3><p style="color:var(--dim); font-size:13.5px;">सिद्ध शास्त्रीय अनुभव</p></div>
+      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:28px;">50,000+</h3><p style="color:var(--dim); font-size:13.5px;">संतुष्ट परिवार (देश-विदेश)</p></div>
+      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:28px;">100%</h3><p style="color:var(--dim); font-size:13.5px;">गोपनीय एवं पक्का समाधान</p></div>
+      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:28px;">24/7</h3><p style="color:var(--dim); font-size:13.5px;">USA, UK, Canada, India</p></div>
+    </div>
+
+    <h2 class="sec-title">पंडित ऋषिराज शास्त्री जी के बारे में</h2>
+    <div class="grid" style="margin-bottom:55px;">
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">📜 15+ वर्षों की शास्त्रीय साधना</h3><p style="color:var(--dim); font-size:14px;">गुरुकुल परंपरा से प्राप्त सिद्ध अनुष्ठानों और सटीक ग्रह गणना के माध्यम से जटिल से जटिल समस्याओं का तुरंत निवारण।</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">🔒 100% गोपनीय बातचीत</h3><p style="color:var(--dim); font-size:14px;">आपकी व्यक्तिगत जानकारी और पारिवारिक समस्या पूरी तरह गुप्त व सुरक्षित रखी जाती है।</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">🌍 अंतरराष्ट्रीय ऑनलाइन सेवा</h3><p style="color:var(--dim); font-size:14px;">भारत के साथ-साथ USA, UK, Canada, Australia व UAE के क्लाइंट्स के लिए फोन और व्हाट्सएप पर सीधा समाधान।</p></div>
+    </div>
+
+    <h2 class="sec-title">समाधान की सरल 3-चरण प्रक्रिया</h2>
+    <div class="grid" style="margin-bottom:55px;">
+      <div class="box" style="text-align:center;"><div style="color:var(--gold); font-weight:800; margin-bottom:6px;">चरण 01</div><h3 style="margin-bottom:8px;">सीधा संपर्क करें</h3><p style="color:var(--dim); font-size:14px;">नीचे दिए गए Call या WhatsApp बटन दबाकर अपनी समस्या सीधे शास्त्री जी को बताएं।</p></div>
+      <div class="box" style="text-align:center;"><div style="color:var(--gold); font-weight:800; margin-bottom:6px;">चरण 02</div><h3 style="margin-bottom:8px;">समस्या की जड़ का निवारण</h3><p style="color:var(--dim); font-size:14px;">शास्त्री जी आपकी परिस्थिति और बाधाओं को समझकर सटीक शास्त्रीय समाधान तय करते हैं।</p></div>
+      <div class="box" style="text-align:center;"><div style="color:var(--gold); font-weight:800; margin-bottom:6px;">चरण 03</div><h3 style="margin-bottom:8px;">तुरंत परिणाम प्राप्त करें</h3><p style="color:var(--dim); font-size:14px;">सही मार्गदर्शन और सिद्ध उपायों से आपके रिश्ते, विवाह और कारोबार में पुनः खुशहाली लौटती है।</p></div>
+    </div>
+
+    <h2 class="sec-title">देश-विदेश के संतुष्ट परिवारों के अनुभव</h2>
+    <div class="grid" style="margin-bottom:50px;">
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ प्रिया एवं करण (Toronto, Canada)</h3><p style="color:var(--dim); font-size:14px;">"टोरंटो में हमारे वैवाहिक जीवन में बहुत तनाव चल रहा था। शास्त्री जी के बताए सिद्ध उपायों से कुछ ही दिनों में घर में शांति लौट आई।"</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ रोहन मेहता (London, UK)</h3><p style="color:var(--dim); font-size:14px;">"परिवार की असहमति के कारण लव मैरिज में दो साल से रुकावट आ रही थी। शास्त्री जी के मार्गदर्शन से दोनों परिवार मान गए।"</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ विक्रम पटेल (New Jersey, USA)</h3><p style="color:var(--dim); font-size:14px;">"शास्त्री जी पूरी बात ध्यान से सुनते हैं और पक्का रास्ता दिखाते हैं। मेरे व्यापार की रुकावटें दूर करने में उनकी सलाह बहुत काम आई।"</p></div>
+    </div>
+
+    <div style="text-align:center; padding-top:25px; border-top:1px solid rgba(245,200,76,0.3); color:var(--dim); font-size:13px;">
+      <strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>
+      Worldwide Love, Marriage &amp; Family Problem Solution • India • USA • UK • Canada • Australia • UAE<br>
+      © 2026 All Rights Reserved.
     </div>
   </div>
 
   <div id="services" class="sec">
-    <h2 class="sec-title">सभी 10 विशेष वैदिक सेवाएं</h2>
+    <h2 class="sec-title">सभी 10 विशेष समाधान सेवाएं</h2>
     <div class="grid" id="allList"></div>
   </div>
 
   <div id="about" class="sec">
     <h2 class="sec-title">पंडित ऋषिराज शास्त्री जी का परिचय</h2>
     <div class="grid">
-      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">📜 15+ वर्षों की शास्त्रीय साधना</h3><p>गुरुकुल परंपरा से प्राप्त जन्म कुंडली विश्लेषण और वैदिक अनुष्ठानों के माध्यम से सटीक मार्गदर्शन।</p></div>
-      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">🌍 वैश्विक स्तर पर ऑनलाइन सेवा</h3><p>USA, UK, Canada, Australia, Dubai और पूरे भारत में हजारों परिवारों का भरोसा।</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">📜 15+ वर्षों की शास्त्रीय साधना</h3><p>गुरुकुल परंपरा से प्राप्त सिद्ध वैदिक अनुष्ठानों और सटीक उपाय प्रणाली के माध्यम से जटिल समस्याओं का समाधान।</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">🌍 वैश्विक स्तर पर ऑनलाइन सेवा</h3><p>USA, UK, Canada, Australia, Dubai और पूरे भारत में हजारों परिवारों का अटूट विश्वास।</p></div>
     </div>
   </div>
 
   <div id="reviews" class="sec">
     <h2 class="sec-title">देश-विदेश के संतुष्ट परिवारों के अनुभव</h2>
     <div class="grid">
-      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ प्रिया एवं करण (Toronto, Canada)</h3><p>"शास्त्री जी के बताए सरल वैदिक उपायों से कुछ ही हफ्तों में हमारे वैवाहिक जीवन में शांति लौट आई।"</p></div>
+      <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ प्रिया एवं करण (Toronto, Canada)</h3><p>"शास्त्री जी के बताए सिद्ध उपायों से कुछ ही दिनों में हमारे वैवाहिक जीवन में शांति लौट आई।"</p></div>
       <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ रोहन मेहता (London, UK)</h3><p>"परिवार की असहमति के कारण लव मैरिज में रुकावट आ रही थी। शास्त्री जी के मार्गदर्शन से दोनों परिवार मान गए।"</p></div>
     </div>
   </div>
 
   <div id="contact" class="sec">
-    <h2 class="sec-title">क्रमवार टॉप रैंकिंग SEO कीवर्ड्स (01 – 20)</h2>
+    <h2 class="sec-title">क्रमवार टॉप रैंकिंग SEO कीवर्ड्स (01 – 16)</h2>
     <div class="kw-grid">
       <div>01. Best Indian Astrologer in USA</div>
       <div>02. Famous Vedic Astrologer in UK</div>
       <div>03. Love Problem Solution Astrologer in Canada</div>
-      <div>04. Top Indian Astrologer in Australia</div>
-      <div>05. Trusted Indian Jyotish in Dubai UAE</div>
-      <div>06. Intercaste Love Marriage Specialist</div>
-      <div>07. Get Your Ex Love Back Astrologer</div>
-      <div>08. Husband Wife Dispute Solution Expert</div>
-      <div>09. Stop Divorce Problem Solution Astrology</div>
-      <div>10. Positive Satvik Vashikaran Specialist</div>
-      <div>11. Online Kundli Matching Worldwide</div>
-      <div>12. पंडित ऋषिराज शास्त्री जी वैदिक ज्योतिष</div>
-    </div>
-  </div>
-
-  <div class="bottom">
-    <a href="tel:+919116487106" class="b-call">☎ Call Now</a>
-    <a href="https://wa.me्ते%20शास्त्री%20जी,%20मुझे%20परामर्श%20चाहिए।" target="_blank" class="b-wa">💬 WhatsApp</a>
-  </div>
-
-  <script>
-    const data = [
-      { id: "01", t: "Love Problem Solution", img: "Love.jpg", d: "रिश्तों में गलतफहमी, ब्रेकअप या दूरी को दूर करने के लिए जन्म कुंडली आधारित सटीक वैदिक उपाय।" },
-      { id: "02", t: "Love Marriage Specialist", img: "love marraige.jpg", d: "इंटरकास्ट या लव मैरिज में माता-पिता की सहमति और ग्रह बाधा दूर करने का शांतिपूर्ण समाधान।" },
-      { id: "03", t: "Husband Wife Disputes", img: "Husband.jpg", d: "पति-पत्नी में लगातार तनाव, गृह क्लेश और तलाक की स्थिति को समाप्त कर प्रेम जगाएं।" },
-      { id: "04", t: "Get Your Ex Love Back", img: "ex love.jpg", d: "रूठे हुए या दूर जा चुके प्यार को सकारात्मक वैदिक उपायों से पुनः जीवन में वापस पाएं।" },
-      { id: "05", t: "Vashikaran Specialist", img: "Vashikaran.jpg", d: "आपसी आकर्षण, संबंधों में मधुरता और जटिल पारिवारिक बाधाओं को दूर करने के सात्विक उपाय।" },
-      { id: "06", t: "Business & Career Advice", img: "Bussiness.jpg", d: "व्यापार में घाटा, नौकरी में अस्थिरता या विदेश यात्रा में आ रही रुकावटों का सटीक उपाय।" },
-      { id: "07", t: "Negative Energy Removal", img: "black magic.jpg", d: "बुरी नजर, नकारात्मक ऊर्जा और मानसिक बेचैनी से घर व कारोबार की वैदिक रक्षा कवच द्वारा शुद्धि।" },
-      { id: "08", t: "Extra Marital Affair Guidance", img: "extra affair.jpg", d: "तीसरे व्यक्ति के हस्तक्षेप से अपने वैवाहिक जीवन को सुरक्षित रखें और विश्वास मजबूत करें।" },
-      { id: "09", t: "Childlessness & Family Blessings", img: "child.jpg.png", d: "संतान सुख में हो रही देरी को दूर करने हेतु कुंडली विश्लेषण और पारंपरिक वैदिक मार्गदर्शन।" },
-      { id: "10", t: "Family & Property Disputes", img: "family.jpg.png", d: "पारिवारिक कलह और पैतृक संपत्ति विवादों को शांतिपूर्ण ढंग से सुलझाने के लिए ज्योतिषीय सलाह।" }
-    ];
-    ['homeList', 'allList'].forEach(id => {
-      const el = document.getElementById(id);
-      data.forEach(s => {
-        el.innerHTML += `<div class="card"><div><div class="frame"><img src="${s.img}" alt="${s.t}"></div><h3>✦ ${s.t} ✦</h3><p>${s.d}</p></div><div class="c-btns"><a href="tel:+919116487106" class="b-call">☎ Call Now</a><a href="https://wa.me" target="_blank" class="b-wa">💬 WhatsApp</a></div></div>`;
-      });
-    });
-    function showTab(id) {
-      document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
-      document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.getElementById('n-' + id).classList.add('active');
-      document.body.className = 't-' + id;
-      window.scrollTo(0, 0);
-    }
-  </script>
-</body>
-</html>
