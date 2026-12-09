@@ -120,3 +120,51 @@
     <div class="kw-grid">
       <div>01. Best Indian Astrologer in USA</div>
       <div>02. Famous Vedic Astrologer in UK</div>
+      <div>03. Love Problem Solution Astrologer in Canada</div>
+      <div>04. Top Indian Astrologer in Australia</div>
+      <div>05. Trusted Indian Jyotish in Dubai UAE</div>
+      <div>06. Intercaste Love Marriage Specialist</div>
+      <div>07. Get Your Ex Love Back Astrologer</div>
+      <div>08. Husband Wife Dispute Solution Expert</div>
+      <div>09. Stop Divorce Problem Solution Astrology</div>
+      <div>10. Positive Satvik Vashikaran Specialist</div>
+      <div>11. Online Kundli Matching Worldwide</div>
+      <div>12. पंडित ऋषिराज शास्त्री जी वैदिक ज्योतिष</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <a href="tel:+919116487106" class="b-call">☎ Call Now</a>
+    <a href="https://wa.me्ते%20शास्त्री%20जी,%20मुझे%20परामर्श%20चाहिए।" target="_blank" class="b-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    const data = [
+      { id: "01", t: "Love Problem Solution", img: "Love.jpg", d: "रिश्तों में गलतफहमी, ब्रेकअप या दूरी को दूर करने के लिए जन्म कुंडली आधारित सटीक वैदिक उपाय।" },
+      { id: "02", t: "Love Marriage Specialist", img: "love marraige.jpg", d: "इंटरकास्ट या लव मैरिज में माता-पिता की सहमति और ग्रह बाधा दूर करने का शांतिपूर्ण समाधान।" },
+      { id: "03", t: "Husband Wife Disputes", img: "Husband.jpg", d: "पति-पत्नी में लगातार तनाव, गृह क्लेश और तलाक की स्थिति को समाप्त कर प्रेम जगाएं।" },
+      { id: "04", t: "Get Your Ex Love Back", img: "ex love.jpg", d: "रूठे हुए या दूर जा चुके प्यार को सकारात्मक वैदिक उपायों से पुनः जीवन में वापस पाएं।" },
+      { id: "05", t: "Vashikaran Specialist", img: "Vashikaran.jpg", d: "आपसी आकर्षण, संबंधों में मधुरता और जटिल पारिवारिक बाधाओं को दूर करने के सात्विक उपाय।" },
+      { id: "06", t: "Business & Career Advice", img: "Bussiness.jpg", d: "व्यापार में घाटा, नौकरी में अस्थिरता या विदेश यात्रा में आ रही रुकावटों का सटीक उपाय।" },
+      { id: "07", t: "Negative Energy Removal", img: "black magic.jpg", d: "बुरी नजर, नकारात्मक ऊर्जा और मानसिक बेचैनी से घर व कारोबार की वैदिक रक्षा कवच द्वारा शुद्धि।" },
+      { id: "08", t: "Extra Marital Affair Guidance", img: "extra affair.jpg", d: "तीसरे व्यक्ति के हस्तक्षेप से अपने वैवाहिक जीवन को सुरक्षित रखें और विश्वास मजबूत करें।" },
+      { id: "09", t: "Childlessness & Family Blessings", img: "child.jpg.png", d: "संतान सुख में हो रही देरी को दूर करने हेतु कुंडली विश्लेषण और पारंपरिक वैदिक मार्गदर्शन।" },
+      { id: "10", t: "Family & Property Disputes", img: "family.jpg.png", d: "पारिवारिक कलह और पैतृक संपत्ति विवादों को शांतिपूर्ण ढंग से सुलझाने के लिए ज्योतिषीय सलाह।" }
+    ];
+    ['homeList', 'allList'].forEach(id => {
+      const el = document.getElementById(id);
+      data.forEach(s => {
+        el.innerHTML += `<div class="card"><div><div class="frame"><img src="${s.img}" alt="${s.t}"></div><h3>✦ ${s.t} ✦</h3><p>${s.d}</p></div><div class="c-btns"><a href="tel:+919116487106" class="b-call">☎ Call Now</a><a href="https://wa.me" target="_blank" class="b-wa">💬 WhatsApp</a></div></div>`;
+      });
+    });
+    function showTab(id) {
+      document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('n-' + id).classList.add('active');
+      document.body.className = 't-' + id;
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
