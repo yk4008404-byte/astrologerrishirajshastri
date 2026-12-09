@@ -246,6 +246,37 @@
     .vip-actions a { text-decoration:none; border-radius:50px; height:52px; min-height:52px; box-sizing:border-box; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; }
     @media(max-width:600px){ .vip-page{padding:17px;} .vip-actions a{flex:1;text-align:center;min-width:0;} }
     @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important;transition:none !important;} }
+
+    /* Lightweight theme atmospheres: fixed CSS gradients only; no JS particles or blur. */
+    body { position:relative; isolation:isolate; background-attachment:fixed; }
+    body::before, body::after { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-repeat:repeat; }
+    body::before { opacity:.30; animation:themeDrift 46s ease-in-out infinite alternate; }
+    body::after { opacity:.20; animation:themePulse 13s ease-in-out infinite alternate; }
+    body.th-0::before {
+      background-image:radial-gradient(2px 2px at 8% 16%,#ffe7a0 45%,transparent 70%),radial-gradient(2px 2px at 27% 72%,#f5c84c 45%,transparent 72%),radial-gradient(1.5px 1.5px at 66% 32%,#fff1bc 45%,transparent 72%),radial-gradient(2px 2px at 88% 82%,#e8b84a 45%,transparent 72%);
+      background-size:290px 240px;
+    }
+    body.th-0::after {
+      background-image:repeating-conic-gradient(from 0deg at 50% 48%,transparent 0deg 13deg,rgba(245,200,76,.12) 13.4deg 13.9deg,transparent 14.2deg 26deg),radial-gradient(circle at 50% 48%,transparent 0 18%,rgba(245,200,76,.13) 18.2% 18.5%,transparent 18.8% 28%,rgba(245,200,76,.08) 28.2% 28.5%,transparent 28.8%);
+      background-size:100% 100%; animation:themeMandala 100s linear infinite;
+    }
+    body.th-1::before {
+      background-image:radial-gradient(ellipse at 18% 100%,rgba(255,208,105,.30),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(245,200,76,.24),transparent 46%),radial-gradient(ellipse at 82% 100%,rgba(255,225,155,.22),transparent 42%);
+      background-size:100% 170%;
+    }
+    body.th-1::after { background-image:repeating-linear-gradient(78deg,transparent 0 54px,rgba(255,214,126,.12) 55px 57px,transparent 58px 112px),radial-gradient(2px 2px at 20% 75%,#ffe8a8 45%,transparent 75%),radial-gradient(2px 2px at 72% 62%,#f5c84c 45%,transparent 75%); background-size:100% 180%,260px 220px,320px 260px; }
+    body.th-2::before { background-image:radial-gradient(ellipse at 20% 25%,rgba(75,119,255,.23),transparent 45%),radial-gradient(ellipse at 78% 60%,rgba(43,196,224,.18),transparent 48%),radial-gradient(ellipse at 50% 90%,rgba(245,200,76,.12),transparent 42%); background-size:150% 150%; }
+    body.th-2::after { background-image:radial-gradient(1.6px 1.6px at 14% 23%,#dce8ff 45%,transparent 75%),radial-gradient(1.5px 1.5px at 48% 62%,#f5c84c 45%,transparent 75%),radial-gradient(1.5px 1.5px at 83% 38%,#c8e6ff 45%,transparent 75%); background-size:280px 230px; }
+    body.th-3::before { background-image:repeating-radial-gradient(circle at 50% 48%,transparent 0 46px,rgba(245,200,76,.11) 47px 48px,transparent 49px 88px); background-size:100% 100%; }
+    body.th-3::after { background-image:repeating-conic-gradient(from 0deg at 50% 48%,transparent 0deg 17deg,rgba(255,216,120,.09) 17.4deg 18deg,transparent 18.4deg 34deg),radial-gradient(circle at 50% 48%,rgba(245,200,76,.12),transparent 42%); background-size:100% 100%; }
+    body.th-4::before { background-image:linear-gradient(115deg,transparent 35%,rgba(255,221,145,.12) 48%,transparent 60%),radial-gradient(1.5px 1.5px at 20% 30%,#ffe5a4 45%,transparent 75%),radial-gradient(1.5px 1.5px at 80% 70%,#dca94e 45%,transparent 75%); background-size:240% 240%,300px 250px,340px 280px; }
+    body.th-4::after { background-image:linear-gradient(115deg,transparent 42%,rgba(245,200,76,.09) 50%,transparent 58%); background-size:220% 220%; }
+    @keyframes themeDrift { from{background-position:0% 0%,0% 0%,0% 0%} to{background-position:8% 12%,0% 0%,0% 0%} }
+    @keyframes themePulse { from{opacity:.12} to{opacity:.28} }
+    @keyframes themeMandala { to{transform:rotate(360deg)} }
+    @media(max-width:600px){ body::before,body::after{animation:none !important;opacity:.17;} }
+    @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none !important;}}
+
   </style>
 </head>
 <body class="th-0">
@@ -265,40 +296,40 @@
   </header>
 
   <div class="ticker-wrap">
-    <div class="ticker-hi">✨ 100% गोपनीय और पक्का शास्त्रीय समाधान • प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन व कारोबार की हर समस्या का तुरंत निवारण — सीधा संपर्क करें ✨</div>
+    <div class="ticker-hi" id="tickerHi">✨ 100% गोपनीय और पक्का शास्त्रीय समाधान • प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन व कारोबार की हर समस्या का तुरंत निवारण — सीधा संपर्क करें ✨</div>
   </div>
   <div class="ticker-wrap">
-    <div class="ticker-en">✨ Trusted Worldwide Consultation in USA, UK, Canada, Australia, UAE &amp; India • Love Problem Solution, Intercaste Marriage, Get Ex Love Back &amp; Family Dispute Specialist ✨</div>
+    <div class="ticker-en" id="tickerEn">✨ Trusted Worldwide Consultation in USA, UK, Canada, Australia, UAE &amp; India • Love Problem Solution, Intercaste Marriage, Get Ex Love Back &amp; Family Dispute Specialist ✨</div>
   </div>
 
   <section class="hero">
-    <div style="color:var(--gold); font-size:13px; font-weight:700;">✨ 15+ वर्षों का अनुभव • 100% गोपनीय और पक्का समाधान</div>
+    <div id="heroKicker" style="color:var(--gold); font-size:13px; font-weight:700;">✨ 15+ वर्षों का अनुभव • 100% गोपनीय और पक्का समाधान</div>
     <h1 id="dynTitle" class="tr" data-hi="पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का तुरंत और सटीक समाधान</span>" data-en="Get <span>Immediate &amp; Accurate Solutions</span> from Pandit Rishiraj Shastri Ji" data-pa="ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਤੋਂ ਪਾਓ <span>ਹਰ ਔਖੀ ਸਮੱਸਿਆ ਦਾ ਤੁਰੰਤ ਅਤੇ ਸਹੀ ਹੱਲ</span>">पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का तुरंत और सटीक समाधान</span></h1>
     <p id="dynDesc">प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन या कारोबार में घाटा — भारत और विदेश (USA, UK, Canada, Australia, UAE) में घर बैठे सीधा जुड़ें।</p>
     <div class="pill-btns">
-      <a href="tel:+919116487106" class="p-btn b-call">☎ अभी बात करें</a>
-      <a href="https://wa.me/919116487106?text=Namaste%2C%20mujhe%20paramarsh%20chahiye." target="_blank" class="p-btn b-wa"><svg class="wa-brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg> WhatsApp पर जुड़ें</a>
+      <a id="heroCall" href="tel:+919116487106" class="p-btn b-call">☎ अभी बात करें</a>
+      <a id="heroWhatsApp" href="https://wa.me/919116487106?text=Namaste%2C%20mujhe%20paramarsh%20chahiye." target="_blank" class="p-btn b-wa"><svg class="wa-brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg> WhatsApp पर जुड़ें</a>
     </div>
   </section>
 
   <div class="wrap" id="mainContainer">
     <div id="cityStoryBox" class="box" hidden style="display:none; margin-bottom:35px; border:2px solid var(--gold);"></div>
 
-    <h2 class="sec-title">प्रमुख समाधान एवं विशेष सेवाएं</h2>
+    <h2 class="sec-title" id="servicesHeading">प्रमुख समाधान एवं विशेष सेवाएं</h2>
     <div class="grid" id="srvGrid"></div>
 
-    <h2 class="sec-title">अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र (01 – 06)</h2>
+    <h2 class="sec-title" id="seoHeading">अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र (01 – 06)</h2>
     <div class="seo-stack" id="seoStack"></div>
 
-    <div class="trust-strip" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:15px; margin:45px 0;">
+    <div class="trust-strip" id="trustStrip" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:15px; margin:45px 0;">
       <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">15+ वर्ष</h3><p style="color:var(--dim); font-size:13px;">सिद्ध शास्त्रीय अनुभव</p></div>
       <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">50,000+</h3><p style="color:var(--dim); font-size:13px;">संतुष्ट परिवार (देश-विदेश)</p></div>
       <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">100%</h3><p style="color:var(--dim); font-size:13px;">गोपनीय एवं पक्का समाधान</p></div>
       <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">24/7</h3><p style="color:var(--dim); font-size:13px;">USA • UK • Canada • India</p></div>
     </div>
 
-    <section class="reviews-aura">
-    <h2 class="sec-title">देश-विदेश के संतुष्ट परिवारों के अनुभव</h2>
+    <section class="reviews-aura" id="reviewsSection">
+    <h2 class="sec-title" id="reviewsHeading">देश-विदेश के संतुष्ट परिवारों के अनुभव</h2>
     <div class="grid">
       <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ प्रिया एवं करण (Toronto, Canada)</h3><p style="color:var(--dim); font-size:14px;">"टोरंटो में हमारे वैवाहिक जीवन में बहुत तनाव चल रहा था। शास्त्री जी के बताए सिद्ध उपायों से कुछ ही दिनों में घर में शांति लौट आई।"</p></div>
       <div class="box"><h3 style="color:var(--gold); margin-bottom:8px;">★★★★★ रोहन मेहता (London, UK)</h3><p style="color:var(--dim); font-size:14px;">"परिवार की असहमति के कारण लव मैरिज में दो साल से रुकावट आ रही थी। शास्त्री जी के मार्गदर्शन से दोनों परिवार मान गए।"</p></div>
@@ -306,10 +337,10 @@
     </div>
     </section>
 
-    <h2 class="sec-title">प्रमुख समाधान एवं टॉप सर्च विषय (01 – 16) — क्लिक करें</h2>
+    <h2 class="sec-title" id="keywordsHeading">प्रमुख समाधान एवं टॉप सर्च विषय (01 – 16) — क्लिक करें</h2>
     <div id="kwContainer"></div>
 
-    <h2 class="sec-title">सीधा WhatsApp परामर्श फॉर्म</h2>
+    <h2 class="sec-title" id="formHeading">सीधा WhatsApp परामर्श फॉर्म</h2>
     <div class="box form-box" style="max-width:600px; margin:0 auto;">
       <input type="text" id="wName" placeholder="आपका पूरा नाम" />
       <input type="text" id="wCity" placeholder="आपका शहर व देश (जैसे: Toronto, London, Delhi)" />
@@ -320,13 +351,13 @@
         <option value="Husband Wife Dispute">Husband Wife Dispute</option>
         <option value="Business & Career Solution">Business &amp; Career Solution</option>
       </select>
-      <button onclick="sendFormWA()" class="p-btn b-wa" style="width:100%; justify-content:center; border:none; cursor:pointer;">💬 WhatsApp पर संदेश भेजें</button>
+      <button id="formSubmit" onclick="sendFormWA()" class="p-btn b-wa" style="width:100%; justify-content:center; border:none; cursor:pointer;">💬 WhatsApp पर संदेश भेजें</button>
     </div>
 
-    <h2 class="sec-title">Global Directory — सभी 58 शहर एवं सेवा पेज</h2>
+    <h2 class="sec-title" id="directoryHeading">Global Directory — सभी 58 शहर एवं सेवा पेज</h2>
     <div class="dir-grid" id="dir58"></div>
 
-    <div style="text-align:center; margin-top:45px; padding-top:25px; border-top:1px solid rgba(245,200,76,0.3); color:var(--dim); font-size:13px;">
+    <div id="siteFooter" style="text-align:center; margin-top:45px; padding-top:25px; border-top:1px solid rgba(245,200,76,0.3); color:var(--dim); font-size:13px;">
       <strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>
       Worldwide Love, Marriage &amp; Family Problem Solution • India • USA • UK • Canada • Australia • UAE<br>
       © 2026 All Rights Reserved.
@@ -415,63 +446,171 @@
     }
 
     function loadDynamicPage(idx) {
-      const title = all58Pages[idx];
-      if (!title) return;
-      document.body.className = 'th-' + (idx % 5);
-      document.title = title + " | पंडित ऋषिराज शास्त्री जी (+91 91164 87106)";
-      const story = document.getElementById('cityStoryBox');
-      // Keep the homepage hero headline and its primary Call/WhatsApp buttons unchanged.
-      // The VIP panel is shown only after a directory item is selected.
-      if (title === 'Home Page') {
-        story.style.display = 'none';
-        story.hidden = true;
-        document.querySelector('.hero').scrollIntoView({ behavior: 'auto', block: 'start' });
-        return;
+      const title=all58Pages[idx]; if(!title)return;
+      document.body.className='th-'+(idx%5);
+      const foreign=/\b(USA|UK|Canada|Australia|UAE|Dubai|Singapore|New Zealand|Gold Coast)\b/i.test(title) || /Gold Coast/i.test(title);
+      if(foreign){ autoEnglishForForeignPage=true; applyLanguage('en'); }
+      const story=document.getElementById('cityStoryBox');
+      if(title==='Home Page'){story.style.display='none';story.hidden=true;delete story.dataset.pageIndex;document.querySelector('.hero').scrollIntoView({behavior:'auto',block:'start'});return;}
+      story.className='vip-page'; story.hidden=false; story.style.display='block'; renderVipPage(idx);
+      story.scrollIntoView({behavior:'auto',block:'start'});
+    }
+
+
+    let currentLang = 'hi';
+    let autoEnglishForForeignPage = false;
+    const translations = {
+      en: {
+        tickerHi:'✨ Private consultation • Guidance for love, marriage, relationship, family and career concerns • Contact directly ✨',
+        tickerEn:'✨ Worldwide Consultation in USA, UK, Canada, Australia, UAE & India • Love, Marriage & Family Guidance ✨',
+        heroKicker:'✨ 15+ years of experience • Private and confidential consultation',
+        dynTitle:'Get <span>thoughtful guidance for your important concerns</span> from Pandit Rishiraj Shastri Ji',
+        dynDesc:'Connect from India or abroad for private guidance on relationship concerns, intercaste marriage, family matters and career challenges.',
+        heroCall:'☎ Call Now', heroWA:'WhatsApp Consultation',
+        servicesHeading:'Our Specialised Services', seoHeading:'International Consultation & Speciality Centres',
+        reviewsHeading:'Experiences Shared by Families', keywordsHeading:'Popular Consultation Topics (01–16) — Select a Topic',
+        formHeading:'WhatsApp Consultation Form', directoryHeading:'Global Directory — All 58 City & Service Pages',
+        trust:['Years of traditional experience','Families served worldwide','Private consultation','Worldwide time-zone support'], stats:['15+ years','50,000+ families','Private & confidential','24/7 worldwide support'],
+        reviews:['★★★★★ Priya & Karan (Toronto, Canada)','“We were facing relationship stress in Toronto. The guidance helped us communicate more calmly and consider constructive next steps.”','★★★★★ Rohan Mehta (London, UK)','“Our families had differing views about our marriage. The consultation helped us discuss our concerns more clearly.”','★★★★★ Vikram Patel (New Jersey, USA)','“The discussion helped me review the challenges in my business and consider practical next steps.”'],
+        formName:'Your full name', formCity:'Your city and country (e.g. Toronto, London, Delhi)', formSubmit:'💬 Send WhatsApp Message', formIntro:'Please share your details for a private consultation:',
+        footerLine:'Worldwide Love, Marriage & Family Guidance • India • USA • UK • Canada • Australia • UAE',
+        call:'☎ Call', wa:'WhatsApp', contact:'Contact', online:'🟢 Online Consultation Available for', vip:'VIP Consultation', callDirect:'☎ Call Now',
+        vipIntroCity:'Private online consultation is available for people in this city. Share your circumstances and receive considerate guidance from home.',
+        vipIntroTopic:'Discuss your concern, understand the available options and consider practical next steps at your own pace.',
+        vipLines:['Your circumstances and background will be heard with care.','You can share your concern by phone or WhatsApp.','The aim is to help you consider your options calmly and make informed decisions.'],
+        vipStoryTitle:'✦ Guidance & Consultation ✦', vipStoryCity:'People from this city can discuss relationship, marriage and family concerns in a private consultation. The discussion focuses on understanding their circumstances and exploring traditional perspectives alongside practical communication options.',
+        vipStoryTopic:'People facing this concern can share the background in a private consultation. The discussion focuses on understanding the situation and considering traditional guidance alongside practical next steps.'
+      },
+      hi: {
+        tickerHi:'✨ गोपनीय परामर्श • प्रेम, विवाह, रिश्तों, परिवार और करियर से जुड़ी समस्याओं पर मार्गदर्शन • सीधे संपर्क करें ✨',
+        tickerEn:'✨ भारत और विदेश में परामर्श • रिश्ते, विवाह और पारिवारिक मार्गदर्शन ✨',
+        heroKicker:'✨ 15+ वर्षों का अनुभव • निजी एवं गोपनीय परामर्श',
+        dynTitle:'पंडित ऋषिराज शास्त्री जी से पाएं <span>अपनी महत्वपूर्ण समस्याओं के लिए उचित मार्गदर्शन</span>',
+        dynDesc:'रिश्तों, इंटरकास्ट विवाह, पारिवारिक मामलों और करियर की चुनौतियों पर निजी परामर्श के लिए भारत या विदेश से जुड़ें।',
+        heroCall:'☎ अभी बात करें', heroWA:'WhatsApp पर जुड़ें',
+        servicesHeading:'प्रमुख समाधान एवं विशेष सेवाएं', seoHeading:'अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र',
+        reviewsHeading:'परिवारों द्वारा साझा किए गए अनुभव', keywordsHeading:'प्रमुख समाधान एवं टॉप सर्च विषय (01–16) — क्लिक करें',
+        formHeading:'सीधा WhatsApp परामर्श फॉर्म', directoryHeading:'Global Directory — सभी 58 शहर एवं सेवा पेज',
+        trust:['वर्षों का पारंपरिक अनुभव','देश-विदेश के परिवार','निजी एवं गोपनीय परामर्श','अलग-अलग समय क्षेत्रों में सुविधा'], stats:['15+ वर्ष','50,000+ परिवार','100% गोपनीय','24/7 उपलब्धता'],
+        reviews:['★★★★★ प्रिया एवं करण (Toronto, Canada)','“टोरंटो में हमारे रिश्ते में तनाव था। बातचीत और मार्गदर्शन से हमें शांतिपूर्वक अपनी स्थिति समझने में मदद मिली।”','★★★★★ रोहन मेहता (London, UK)','“विवाह को लेकर परिवारों की अलग-अलग राय थी। परामर्श से अपनी बात बेहतर ढंग से रखने में मदद मिली।”','★★★★★ विक्रम पटेल (New Jersey, USA)','“चर्चा से मुझे अपने कारोबार की चुनौतियों पर विचार करने और अगले व्यावहारिक कदम समझने में मदद मिली।”'],
+        formName:'आपका पूरा नाम', formCity:'आपका शहर व देश (जैसे: Toronto, London, Delhi)', formSubmit:'💬 WhatsApp पर संदेश भेजें', formIntro:'गोपनीय परामर्श के लिए अपनी जानकारी साझा करें:',
+        footerLine:'प्रेम, विवाह एवं पारिवारिक मार्गदर्शन • भारत • USA • UK • Canada • Australia • UAE',
+        call:'☎ Call', wa:'WhatsApp', contact:'संपर्क करें', online:'🟢 Online Consultation Available for', vip:'VIP विशेष परामर्श', callDirect:'☎ सीधे Call करें',
+        vipIntroCity:'इस शहर में रहने वाले लोगों के लिए निजी ऑनलाइन परामर्श उपलब्ध है। अपनी परिस्थिति साझा करें और घर बैठे मार्गदर्शन प्राप्त करें।',
+        vipIntroTopic:'अपनी समस्या पर चर्चा करें, उपलब्ध विकल्पों को समझें और अपनी सुविधा से अगले व्यावहारिक कदम तय करें।',
+        vipLines:['आपकी परिस्थिति और पृष्ठभूमि को ध्यान से सुना जाएगा।','आप फोन या WhatsApp पर अपनी समस्या साझा कर सकते हैं।','उद्देश्य आपको शांतिपूर्वक विकल्प समझने और सोच-समझकर निर्णय लेने में सहायता देना है।'],
+        vipStoryTitle:'✦ मार्गदर्शन एवं परामर्श ✦', vipStoryCity:'इस शहर के लोग विवाह, रिश्तों और पारिवारिक चिंताओं पर निजी परामर्श ले सकते हैं। बातचीत में उनकी परिस्थिति को समझकर पारंपरिक दृष्टिकोण और व्यावहारिक संवाद के विकल्पों पर चर्चा की जाती है।',
+        vipStoryTopic:'इस समस्या से जूझ रहे लोग निजी परामर्श में अपनी परिस्थिति साझा कर सकते हैं। बातचीत में स्थिति को समझकर पारंपरिक मार्गदर्शन और व्यावहारिक अगले कदमों पर चर्चा की जाती है。'
+      },
+      pa: {
+        tickerHi:'✨ ਨਿੱਜੀ ਸਲਾਹ • ਪਿਆਰ, ਵਿਆਹ, ਰਿਸ਼ਤਿਆਂ, ਪਰਿਵਾਰ ਅਤੇ ਕਰੀਅਰ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ • ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ ✨',
+        tickerEn:'✨ ਭਾਰਤ ਅਤੇ ਵਿਦੇਸ਼ਾਂ ਵਿੱਚ ਸਲਾਹ • ਰਿਸ਼ਤੇ, ਵਿਆਹ ਅਤੇ ਪਰਿਵਾਰਕ ਮਾਰਗਦਰਸ਼ਨ ✨',
+        heroKicker:'✨ 15+ ਸਾਲਾਂ ਦਾ ਤਜਰਬਾ • ਨਿੱਜੀ ਅਤੇ ਗੁਪਤ ਸਲਾਹ',
+        dynTitle:'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਤੋਂ ਲਵੋ <span>ਆਪਣੀਆਂ ਮਹੱਤਵਪੂਰਨ ਸਮੱਸਿਆਵਾਂ ਲਈ ਸਹੀ ਮਾਰਗਦਰਸ਼ਨ</span>',
+        dynDesc:'ਰਿਸ਼ਤਿਆਂ, ਅੰਤਰਜਾਤੀ ਵਿਆਹ, ਪਰਿਵਾਰਕ ਮਾਮਲਿਆਂ ਅਤੇ ਕਰੀਅਰ ਦੀਆਂ ਚੁਣੌਤੀਆਂ ਲਈ ਭਾਰਤ ਜਾਂ ਵਿਦੇਸ਼ ਤੋਂ ਨਿੱਜੀ ਸਲਾਹ ਲਵੋ।',
+        heroCall:'☎ ਹੁਣੇ ਕਾਲ ਕਰੋ', heroWA:'WhatsApp ਰਾਹੀਂ ਜੁੜੋ',
+        servicesHeading:'ਮੁੱਖ ਹੱਲ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸੇਵਾਵਾਂ', seoHeading:'ਅੰਤਰਰਾਸ਼ਟਰੀ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸਲਾਹ ਕੇਂਦਰ',
+        reviewsHeading:'ਪਰਿਵਾਰਾਂ ਵੱਲੋਂ ਸਾਂਝੇ ਕੀਤੇ ਤਜਰਬੇ', keywordsHeading:'ਮੁੱਖ ਸਲਾਹ ਵਿਸ਼ੇ (01–16) — ਚੁਣੋ',
+        formHeading:'WhatsApp ਸਲਾਹ ਫਾਰਮ', directoryHeading:'ਗਲੋਬਲ ਡਾਇਰੈਕਟਰੀ — ਸਾਰੇ 58 ਸ਼ਹਿਰ ਅਤੇ ਸੇਵਾ ਪੰਨੇ',
+        trust:['ਸਾਲਾਂ ਦਾ ਰਵਾਇਤੀ ਤਜਰਬਾ','ਦੇਸ਼-ਵਿਦੇਸ਼ ਦੇ ਪਰਿਵਾਰ','ਨਿੱਜੀ ਅਤੇ ਗੁਪਤ ਸਲਾਹ','ਵੱਖ-ਵੱਖ ਸਮਾਂ ਖੇਤਰਾਂ ਲਈ ਸਹੂਲਤ'], stats:['15+ ਸਾਲ','50,000+ ਪਰਿਵਾਰ','100% ਗੁਪਤ','24/7 ਉਪਲਬਧਤਾ'],
+        reviews:['★★★★★ ਪ੍ਰਿਆ ਅਤੇ ਕਰਨ (Toronto, Canada)','“ਟੋਰਾਂਟੋ ਵਿੱਚ ਸਾਡੇ ਰਿਸ਼ਤੇ ਵਿੱਚ ਤਣਾਅ ਸੀ। ਗੱਲਬਾਤ ਅਤੇ ਮਾਰਗਦਰਸ਼ਨ ਨਾਲ ਸਾਨੂੰ ਆਪਣੀ ਸਥਿਤੀ ਸ਼ਾਂਤੀ ਨਾਲ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”','★★★★★ ਰੋਹਨ ਮਹਿਤਾ (London, UK)','“ਵਿਆਹ ਬਾਰੇ ਦੋਵੇਂ ਪਰਿਵਾਰਾਂ ਦੀ ਰਾਏ ਵੱਖਰੀ ਸੀ। ਸਲਾਹ ਨਾਲ ਆਪਣੀ ਗੱਲ ਵਧੀਆ ਢੰਗ ਨਾਲ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”','★★★★★ ਵਿਕਰਮ ਪਟੇਲ (New Jersey, USA)','“ਚਰਚਾ ਨਾਲ ਮੈਨੂੰ ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀਆਂ ਚੁਣੌਤੀਆਂ ਬਾਰੇ ਸੋਚਣ ਅਤੇ ਅਗਲੇ ਕਦਮ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”'],
+        formName:'ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ', formCity:'ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਅਤੇ ਦੇਸ਼ (ਜਿਵੇਂ: Toronto, London, Delhi)', formSubmit:'💬 WhatsApp ਸੁਨੇਹਾ ਭੇਜੋ', formIntro:'ਨਿੱਜੀ ਸਲਾਹ ਲਈ ਆਪਣੀ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰੋ:',
+        footerLine:'ਪਿਆਰ, ਵਿਆਹ ਅਤੇ ਪਰਿਵਾਰਕ ਮਾਰਗਦਰਸ਼ਨ • ਭਾਰਤ • USA • UK • Canada • Australia • UAE',
+        call:'☎ ਕਾਲ', wa:'WhatsApp', contact:'ਸੰਪਰਕ ਕਰੋ', online:'🟢 ਇਸ ਲਈ ਆਨਲਾਈਨ ਸਲਾਹ ਉਪਲਬਧ ਹੈ:', vip:'VIP ਵਿਸ਼ੇਸ਼ ਸਲਾਹ', callDirect:'☎ ਸਿੱਧੀ ਕਾਲ ਕਰੋ',
+        vipIntroCity:'ਇਸ ਸ਼ਹਿਰ ਦੇ ਲੋਕਾਂ ਲਈ ਨਿੱਜੀ ਆਨਲਾਈਨ ਸਲਾਹ ਉਪਲਬਧ ਹੈ। ਆਪਣੀ ਸਥਿਤੀ ਸਾਂਝੀ ਕਰੋ ਅਤੇ ਘਰ ਬੈਠੇ ਮਾਰਗਦਰਸ਼ਨ ਲਵੋ।',
+        vipIntroTopic:'ਆਪਣੀ ਸਮੱਸਿਆ ਬਾਰੇ ਗੱਲ ਕਰੋ, ਉਪਲਬਧ ਰਾਹ ਸਮਝੋ ਅਤੇ ਆਪਣੀ ਸਹੂਲਤ ਅਨੁਸਾਰ ਅਗਲੇ ਕਦਮ ਚੁਣੋ।',
+        vipLines:['ਤੁਹਾਡੀ ਸਥਿਤੀ ਅਤੇ ਪਿਛੋਕੜ ਧਿਆਨ ਨਾਲ ਸੁਣੀ ਜਾਵੇਗੀ।','ਤੁਸੀਂ ਫ਼ੋਨ ਜਾਂ WhatsApp ਰਾਹੀਂ ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰ ਸਕਦੇ ਹੋ।','ਮਕਸਦ ਤੁਹਾਨੂੰ ਸ਼ਾਂਤੀ ਨਾਲ ਵਿਕਲਪ ਸਮਝਣ ਅਤੇ ਸੋਚ-ਸਮਝ ਕੇ ਫੈਸਲਾ ਕਰਨ ਵਿੱਚ ਮਦਦ ਦੇਣਾ ਹੈ।'],
+        vipStoryTitle:'✦ ਮਾਰਗਦਰਸ਼ਨ ਅਤੇ ਸਲਾਹ ✦', vipStoryCity:'ਇਸ ਸ਼ਹਿਰ ਦੇ ਲੋਕ ਵਿਆਹ, ਰਿਸ਼ਤਿਆਂ ਅਤੇ ਪਰਿਵਾਰਕ ਚਿੰਤਾਵਾਂ ਬਾਰੇ ਨਿੱਜੀ ਸਲਾਹ ਲੈ ਸਕਦੇ ਹਨ। ਗੱਲਬਾਤ ਵਿੱਚ ਉਨ੍ਹਾਂ ਦੀ ਸਥਿਤੀ ਸਮਝ ਕੇ ਰਵਾਇਤੀ ਨਜ਼ਰੀਏ ਅਤੇ ਵਿਹਾਰਕ ਗੱਲਬਾਤ ਦੇ ਵਿਕਲਪਾਂ ਬਾਰੇ ਵਿਚਾਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
+        vipStoryTopic:'ਇਸ ਸਮੱਸਿਆ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਲੋਕ ਨਿੱਜੀ ਸਲਾਹ ਵਿੱਚ ਆਪਣੀ ਸਥਿਤੀ ਸਾਂਝੀ ਕਰ ਸਕਦੇ ਹਨ। ਗੱਲਬਾਤ ਵਿੱਚ ਹਾਲਾਤ ਸਮਝ ਕੇ ਰਵਾਇਤੀ ਮਾਰਗਦਰਸ਼ਨ ਅਤੇ ਵਿਹਾਰਕ ਅਗਲੇ ਕਦਮਾਂ ਬਾਰੇ ਵਿਚਾਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।'
       }
-      const isCity = /^Astrologer in /i.test(title);
-      const subject = title;
-      const topic = isCity
-        ? `${title} में रहने वाले लोगों के लिए घर बैठे गोपनीय ऑनलाइन परामर्श उपलब्ध है।`
-        : `${title} से जुड़ी परिस्थिति को समझकर रिश्तों, परिवार या करियर से जुड़े अगले व्यावहारिक कदमों पर मार्गदर्शन लिया जा सकता है।`;
-      const message = isCity
-        ? `आपकी स्थानीय परिस्थिति, समय और पारिवारिक पृष्ठभूमि को ध्यान से समझकर बातचीत की जाएगी।\nआप अपनी समस्या फोन या WhatsApp पर साझा कर सकते हैं।\nपरामर्श का उद्देश्य आपको शांतिपूर्वक विकल्प समझने और सोच-समझकर निर्णय लेने में सहायता देना है।`
-        : `सबसे पहले आपकी पूरी बात और समस्या की पृष्ठभूमि समझी जाएगी।\nफिर आपकी परिस्थिति के अनुसार पारंपरिक मार्गदर्शन और व्यावहारिक विकल्प बताए जाएंगे।\nहर बातचीत को निजी रखा जाएगा और निर्णय लेने का अधिकार हमेशा आपका रहेगा।`;
-      const experience = isCity
-        ? `${title} से जुड़े परिवार अपनी परिस्थिति, विवाह और आपसी रिश्तों की चुनौतियों पर गोपनीय मार्गदर्शन ले सकते हैं। शास्त्री जी पहले उनकी बात ध्यान से समझते हैं, फिर पारंपरिक वैदिक दृष्टिकोण और व्यावहारिक संवाद के विकल्प साझा करते हैं।`
-        : `${title} जैसी परिस्थिति में व्यक्ति अपनी समस्या और उससे जुड़ी पृष्ठभूमि साझा कर सकते हैं। शास्त्री जी परिस्थिति को समझकर पारंपरिक वैदिक मार्गदर्शन और व्यावहारिक अगले कदमों पर चर्चा करते हैं।`;
-      const waText = encodeURIComponent(`नमस्ते पंडित ऋषिराज शास्त्री जी, मुझे ${subject} के संबंध में गोपनीय परामर्श चाहिए। कृपया संपर्क करें।`);
-      story.className = 'vip-page';
-      story.hidden = false;
-      story.style.display = 'block';
-      story.innerHTML = `
-        <div class="vip-status">🟢 Online Consultation Available for ${subject}</div>
-        <h2>✦ ${subject} — VIP विशेष परामर्श ✦</h2>
-        <p>${topic}</p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-        <div class="vip-story"><strong style="color:var(--gold);">✦ वास्तविक समाधान अनुभव ✦</strong><p>${experience}</p></div>
-        <div class="vip-actions">
-          <a class="b-call" href="tel:+919116487106">☎ सीधे Call करें</a>
-          <a class="b-wa" href="https://wa.me/919116487106?text=${waText}" target="_blank" rel="noopener"><svg class="wa-brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg> ${subject} के लिए WhatsApp</a>
-        </div>`;
-      story.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    const serviceTranslations = {
+      en:[
+        ['Love Problem Solution','Confusion, breakups or distance in relationships can be discussed in a private consultation.'],['Love Marriage Specialist','Guidance for intercaste or love marriage concerns and family discussions.'],['Husband Wife Disputes','Support for ongoing tension, family conflict and difficult marital conversations.'],['Get Your Ex Love Back','Discuss separation, unresolved feelings and healthy ways to move forward.'],['Vashikaran Specialist','Traditional, non-coercive guidance for harmony and mutual understanding.'],['Business & Career Advice','Discuss business setbacks, job uncertainty and overseas career concerns.'],['Negative Energy Removal','Traditional guidance for concerns about negativity, stress and peace at home.'],['Extra Marital Affair Guidance','Guidance for rebuilding trust and addressing relationship concerns.'],['Childlessness & Family Blessings','Traditional guidance and supportive consultation for family planning concerns.'],['Family & Property Disputes','Guidance for family disagreements and ancestral property discussions.']
+      ],
+      pa:[
+        ['ਪਿਆਰ ਦੀ ਸਮੱਸਿਆ ਦਾ ਹੱਲ','ਰਿਸ਼ਤਿਆਂ ਵਿੱਚ ਗਲਤਫ਼ਹਿਮੀ, ਵਿਛੋੜੇ ਜਾਂ ਦੂਰੀ ਬਾਰੇ ਨਿੱਜੀ ਸਲਾਹ ਲਵੋ।'],['ਪਿਆਰ ਦੇ ਵਿਆਹ ਲਈ ਮਾਰਗਦਰਸ਼ਨ','ਅੰਤਰਜਾਤੀ ਜਾਂ ਪਿਆਰ ਦੇ ਵਿਆਹ ਅਤੇ ਪਰਿਵਾਰਕ ਗੱਲਬਾਤ ਬਾਰੇ ਸਲਾਹ।'],['ਪਤੀ-ਪਤਨੀ ਦੇ ਝਗੜੇ','ਲਗਾਤਾਰ ਤਣਾਅ, ਘਰੇਲੂ ਟਕਰਾਅ ਅਤੇ ਵਿਆਹੁਤਾ ਗੱਲਬਾਤ ਲਈ ਸਹਾਇਤਾ।'],['ਪੁਰਾਣੇ ਪਿਆਰ ਬਾਰੇ ਸਲਾਹ','ਵਿਛੋੜੇ ਅਤੇ ਅਧੂਰੀਆਂ ਭਾਵਨਾਵਾਂ ਬਾਰੇ ਗੱਲ ਕਰਕੇ ਅੱਗੇ ਵਧਣ ਦੇ ਰਾਹ ਸਮਝੋ।'],['ਵਸ਼ੀਕਰਨ ਬਾਰੇ ਸਲਾਹ','ਸਦਭਾਵਨਾ ਅਤੇ ਆਪਸੀ ਸਮਝ ਲਈ ਰਵਾਇਤੀ, ਬਿਨਾਂ ਜ਼ਬਰਦਸਤੀ ਵਾਲਾ ਮਾਰਗਦਰਸ਼ਨ।'],['ਕਾਰੋਬਾਰ ਅਤੇ ਕਰੀਅਰ ਸਲਾਹ','ਕਾਰੋਬਾਰੀ ਮੁਸ਼ਕਲਾਂ, ਨੌਕਰੀ ਦੀ ਅਨਿਸ਼ਚਿਤਤਾ ਅਤੇ ਵਿਦੇਸ਼ੀ ਕਰੀਅਰ ਬਾਰੇ ਗੱਲ ਕਰੋ।'],['ਨਕਾਰਾਤਮਕਤਾ ਤੋਂ ਮੁਕਤੀ','ਨਕਾਰਾਤਮਕਤਾ, ਤਣਾਅ ਅਤੇ ਘਰ ਦੀ ਸ਼ਾਂਤੀ ਬਾਰੇ ਰਵਾਇਤੀ ਮਾਰਗਦਰਸ਼ਨ।'],['ਵਿਆਹ ਤੋਂ ਬਾਹਰਲੇ ਰਿਸ਼ਤੇ ਬਾਰੇ ਸਲਾਹ','ਭਰੋਸਾ ਮੁੜ ਬਣਾਉਣ ਅਤੇ ਰਿਸ਼ਤਿਆਂ ਦੀਆਂ ਚਿੰਤਾਵਾਂ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ।'],['ਸੰਤਾਨ ਅਤੇ ਪਰਿਵਾਰਕ ਅਸੀਸਾਂ','ਪਰਿਵਾਰ ਨਿਯੋਜਨ ਦੀਆਂ ਚਿੰਤਾਵਾਂ ਲਈ ਰਵਾਇਤੀ ਸਲਾਹ।'],['ਪਰਿਵਾਰ ਅਤੇ ਜਾਇਦਾਦ ਦੇ ਵਿਵਾਦ','ਪਰਿਵਾਰਕ ਅਸਹਿਮਤੀ ਅਤੇ ਜੱਦੀ ਜਾਇਦਾਦ ਬਾਰੇ ਗੱਲਬਾਤ ਲਈ ਮਾਰਗਦਰਸ਼ਨ।']
+      ]
+    };
+    const seoTranslations = {
+      en:['Best Indian Astrologer in USA, UK & Canada','Intercaste Love Marriage Specialist','Get Your Ex Love Back Specialist','Husband Wife Dispute & Divorce Guidance','Positive Vashikaran & Negative Energy Guidance','Business Loss & Abroad Settlement Guidance'],
+      pa:['ਅਮਰੀਕਾ, ਯੂਕੇ ਅਤੇ ਕੈਨੇਡਾ ਵਿੱਚ ਭਾਰਤੀ ਜੋਤਿਸ਼ੀ','ਅੰਤਰਜਾਤੀ ਪ੍ਰੇਮ ਵਿਆਹ ਲਈ ਮਾਰਗਦਰਸ਼ਨ','ਪੁਰਾਣੇ ਪਿਆਰ ਬਾਰੇ ਸਲਾਹ','ਪਤੀ-ਪਤਨੀ ਦੇ ਝਗੜੇ ਅਤੇ ਤਲਾਕ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ','ਸਕਾਰਾਤਮਕ ਵਸ਼ੀਕਰਨ ਅਤੇ ਨਕਾਰਾਤਮਕਤਾ ਬਾਰੇ ਸਲਾਹ','ਕਾਰੋਬਾਰੀ ਨੁਕਸਾਨ ਅਤੇ ਵਿਦੇਸ਼ ਵਸੇਬੇ ਬਾਰੇ ਸਲਾਹ']
+    };
+    const keywordTranslations = {
+      en:['Best Indian Astrologer in USA','Famous Vedic Astrologer in UK','Love Problem Consultation in Canada','Indian Astrologer in Australia','Indian Jyotish in Dubai UAE','Intercaste Love Marriage Guidance','Guidance After a Breakup','Husband Wife Dispute Guidance','Marriage & Divorce Concern Guidance','Traditional Relationship Guidance','Affair & Relationship Guidance','Business Loss & Debt Guidance','Overseas Settlement & Visa Guidance','Negative Energy & Evil Eye Concerns','Pandit Rishiraj Shastri Ji — Love Marriage Guidance','Husband Wife Conflict & Family Harmony'],
+      pa:['ਅਮਰੀਕਾ ਵਿੱਚ ਭਾਰਤੀ ਜੋਤਿਸ਼ੀ','ਯੂਕੇ ਵਿੱਚ ਪ੍ਰਸਿੱਧ ਵੈਦਿਕ ਜੋਤਿਸ਼ੀ','ਕੈਨੇਡਾ ਵਿੱਚ ਪਿਆਰ ਦੀ ਸਮੱਸਿਆ ਲਈ ਸਲਾਹ','ਆਸਟ੍ਰੇਲੀਆ ਵਿੱਚ ਭਾਰਤੀ ਜੋਤਿਸ਼ੀ','ਦੁਬਈ ਯੂਏਈ ਵਿੱਚ ਭਾਰਤੀ ਜੋਤਿਸ਼ੀ','ਅੰਤਰਜਾਤੀ ਪ੍ਰੇਮ ਵਿਆਹ ਲਈ ਮਾਰਗਦਰਸ਼ਨ','ਵਿਛੋੜੇ ਤੋਂ ਬਾਅਦ ਮਾਰਗਦਰਸ਼ਨ','ਪਤੀ-ਪਤਨੀ ਦੇ ਝਗੜੇ ਬਾਰੇ ਸਲਾਹ','ਵਿਆਹ ਅਤੇ ਤਲਾਕ ਦੀ ਚਿੰਤਾ ਬਾਰੇ ਸਲਾਹ','ਰਿਸ਼ਤਿਆਂ ਲਈ ਰਵਾਇਤੀ ਮਾਰਗਦਰਸ਼ਨ','ਵਿਆਹਕ ਰਿਸ਼ਤਿਆਂ ਬਾਰੇ ਸਲਾਹ','ਕਾਰੋਬਾਰੀ ਨੁਕਸਾਨ ਅਤੇ ਕਰਜ਼ੇ ਬਾਰੇ ਸਲਾਹ','ਵਿਦੇਸ਼ ਵਸੇਬੇ ਅਤੇ ਵੀਜ਼ਾ ਬਾਰੇ ਸਲਾਹ','ਨਕਾਰਾਤਮਕਤਾ ਅਤੇ ਬੁਰੀ ਨਜ਼ਰ ਬਾਰੇ ਸਲਾਹ','ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ — ਪ੍ਰੇਮ ਵਿਆਹ ਸਲਾਹ','ਪਤੀ-ਪਤਨੀ ਦੇ ਮਤਭੇਦ ਅਤੇ ਪਰਿਵਾਰਕ ਸਦਭਾਵਨਾ']
+    };
+    const directoryTranslations = {
+      hi:['मुखपृष्ठ','शास्त्री जी के बारे में','सभी 10 सेवाएं','ग्राहक अनुभव','संपर्क एवं परामर्श','प्रेम समस्या समाधान','अंतरजातीय प्रेम विवाह','पुराने प्यार के बारे में मार्गदर्शन','पति-पत्नी विवाद','तलाक की समस्या पर मार्गदर्शन','सात्विक वशीकरण','विवाहेतर संबंध परामर्श','व्यापार एवं करियर में बाधाएं','नकारात्मक ऊर्जा से मुक्ति','बच्चों एवं परिवार की खुशहाली'],
+      pa:['ਮੁੱਖ ਪੰਨਾ','ਸ਼ਾਸਤਰੀ ਜੀ ਬਾਰੇ','ਸਾਰੀਆਂ 10 ਸੇਵਾਵਾਂ','ਗਾਹਕਾਂ ਦੇ ਤਜਰਬੇ','ਸੰਪਰਕ ਅਤੇ ਸਲਾਹ','ਪਿਆਰ ਦੀ ਸਮੱਸਿਆ ਦਾ ਹੱਲ','ਅੰਤਰਜਾਤੀ ਪ੍ਰੇਮ ਵਿਆਹ','ਪੁਰਾਣੇ ਪਿਆਰ ਬਾਰੇ ਸਲਾਹ','ਪਤੀ-ਪਤਨੀ ਦੇ ਝਗੜੇ','ਤਲਾਕ ਦੀ ਸਮੱਸਿਆ ਬਾਰੇ ਸਲਾਹ','ਸਾਤਵਿਕ ਵਸ਼ੀਕਰਨ','ਵਿਆਹ ਤੋਂ ਬਾਹਰਲੇ ਰਿਸ਼ਤੇ ਬਾਰੇ ਸਲਾਹ','ਕਾਰੋਬਾਰ ਅਤੇ ਕਰੀਅਰ ਦੀਆਂ ਰੁਕਾਵਟਾਂ','ਨਕਾਰਾਤਮਕਤਾ ਤੋਂ ਮੁਕਤੀ','ਬੱਚਿਆਂ ਅਤੇ ਪਰਿਵਾਰ ਦੀ ਖੁਸ਼ਹਾਲੀ']
+    };
+    function localizedDirectoryName(name, index, lang) {
+      if (lang === 'en') return name;
+      if (index < 15) return directoryTranslations[lang][index];
+      if (/^Astrologer in /i.test(name)) {
+        const city = name.replace(/^Astrologer in /i,'');
+        return lang === 'pa' ? `ਜੋਤਿਸ਼ੀ — ${city}` : `ज्योतिषी — ${city}`;
+      }
+      return name;
     }
-
-
-        function setLang(lang, btn) {
-      document.querySelectorAll('.lang-box button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.tr').forEach(el => {
-        const val = el.getAttribute('data-' + lang);
-        if (val) el.innerHTML = val;
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'pa' ? 'pa' : lang;
+      document.title = lang==='en'?'Pandit Rishiraj Shastri Ji | Worldwide Consultation':lang==='pa'?'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ | ਵਿਸ਼ਵਵਿਆਪੀ ਸਲਾਹ':'पंडित ऋषिराज शास्त्री जी | गोपनीय परामर्श';
+      const t = translations[lang];
+      document.getElementById('tickerHi').textContent = t.tickerHi;
+      document.getElementById('tickerEn').textContent = t.tickerEn;
+      document.getElementById('heroKicker').textContent = t.heroKicker;
+      document.getElementById('dynTitle').innerHTML = t.dynTitle;
+      document.getElementById('dynDesc').textContent = t.dynDesc;
+      document.getElementById('heroCall').textContent = t.heroCall;
+      document.getElementById('heroWhatsApp').lastChild.textContent = ' ' + t.heroWA;
+      document.getElementById('heroWhatsApp').href = `https://wa.me/919116487106?text=${encodeURIComponent(lang==='en'?'Hello, I would like a private consultation.':lang==='pa'?'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ਨਿੱਜੀ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।':'नमस्ते, मुझे गोपनीय परामर्श चाहिए।')}`;
+      document.querySelector('.brand-name').textContent = lang==='en'?'Pandit Rishiraj Shastri Ji':lang==='pa'?'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ':'पंडित ऋषिराज शास्त्री जी';
+      document.querySelectorAll('#trustStrip .box h3').forEach((el,i)=>el.textContent=t.stats[i]);
+      ['servicesHeading','seoHeading','reviewsHeading','keywordsHeading','formHeading','directoryHeading'].forEach((id,i)=>{
+        document.getElementById(id).textContent = [t.servicesHeading,t.seoHeading,t.reviewsHeading,t.keywordsHeading,t.formHeading,t.directoryHeading][i];
       });
+      const trustBoxes = document.querySelectorAll('#trustStrip .box p');
+      trustBoxes.forEach((el,i)=>el.textContent=t.trust[i]);
+      const reviewBoxes = document.querySelectorAll('#reviewsSection .box');
+      reviewBoxes.forEach((box,i)=>{ const h=box.querySelector('h3'), p=box.querySelector('p'); h.textContent=t.reviews[i*2]; p.textContent=t.reviews[i*2+1]; });
+      document.getElementById('wName').placeholder=t.formName;
+      document.getElementById('wCity').placeholder=t.formCity;
+      document.getElementById('formSubmit').textContent=t.formSubmit;
+      document.getElementById('siteFooter').innerHTML = `<strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>${t.footerLine}<br>© 2026 All Rights Reserved.`;
+      servicesList.forEach((s,i)=>{ const card=srvEl.children[i]; if(!card)return; const h=card.querySelector('h3'), d=card.querySelector('p'); if(lang==='hi'){h.textContent='✦ '+s.t+' ✦';d.textContent=s.d;} else {h.textContent='✦ '+serviceTranslations[lang][i][0]+' ✦';d.textContent=serviceTranslations[lang][i][1];} const wa=card.querySelector('.b-wa'); wa.textContent=t.wa; wa.href=`https://wa.me/919116487106?text=${encodeURIComponent(lang==='en'?`Hello Pandit Rishiraj Shastri Ji, I would like a consultation about ${s.t}.`:lang==='pa'?`ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ${serviceTranslations.pa[i][0]} ਬਾਰੇ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।`:`नमस्ते, मुझे ${s.t} के लिए परामर्श चाहिए।`)}`; card.querySelector('.b-call').textContent=t.call; });
+      seoHubs.forEach((h,i)=>{const row=seoEl.children[i]; if(!row)return; row.querySelector('h3').textContent=(lang==='hi'?h.t:seoTranslations[lang][i]); row.querySelector('.b-call').textContent=t.call; row.querySelector('.b-wa').textContent=t.wa;});
+      keywords16.forEach((k,i)=>{const item=kwEl.children[i]; if(!item)return; item.querySelector('span').textContent=lang==='hi'?k:(lang==='en'?keywordTranslations.en[i]:keywordTranslations.pa[i]); item.querySelector('.kw-panel p').textContent=t.formIntro; item.querySelector('.b-call').textContent=t.call; item.querySelector('.b-wa').textContent=t.wa;});
+      Array.from(dirEl.children).forEach((button,i)=>{button.textContent=`${String(i+1).padStart(2,'0')}. ${localizedDirectoryName(all58Pages[i],i,lang)}`;});
+      document.querySelectorAll('.lang-box button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+      const vip=document.getElementById('cityStoryBox'); if(!vip.hidden && vip.dataset.pageIndex!==undefined) renderVipPage(Number(vip.dataset.pageIndex));
+      updateFormOptions(lang);
     }
-
+    function updateFormOptions(lang){
+      const opts=document.querySelectorAll('#wIssue option');
+      const en=['Love Problem Solution','Intercaste Love Marriage','Get Your Ex Love Back','Husband Wife Dispute','Business & Career Solution'];
+      const hi=['प्रेम समस्या समाधान','इंटरकास्ट लव मैरिज','पुराने प्यार के बारे में मार्गदर्शन','पति-पत्नी विवाद','व्यापार एवं करियर समाधान'];
+      const pa=['ਪਿਆਰ ਦੀ ਸਮੱਸਿਆ ਦਾ ਹੱਲ','ਅੰਤਰਜਾਤੀ ਪ੍ਰੇਮ ਵਿਆਹ','ਪੁਰਾਣੇ ਪਿਆਰ ਬਾਰੇ ਸਲਾਹ','ਪਤੀ-ਪਤਨੀ ਦੇ ਝਗੜੇ','ਕਾਰੋਬਾਰ ਅਤੇ ਕਰੀਅਰ ਸਲਾਹ'];
+      opts.forEach((o,i)=>o.textContent=(lang==='en'?en:lang==='pa'?pa:hi)[i]);
+    }
+    function setLang(lang, btn) { autoEnglishForForeignPage=false; applyLanguage(lang); }
+    function renderVipPage(idx){
+      const title=all58Pages[idx]; const isCity=/^Astrologer in /i.test(title); const t=translations[currentLang];
+      const subject=localizedDirectoryName(title,idx,currentLang);
+      const lines=t.vipLines.join('<br>');
+      const waText=encodeURIComponent(currentLang==='en'?`Hello Pandit Rishiraj Shastri Ji, I would like a private consultation about ${title}.`:currentLang==='pa'?`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ, ਮੈਨੂੰ ${subject} ਬਾਰੇ ਨਿੱਜੀ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।`:`नमस्ते पंडित ऋषिराज शास्त्री जी, मुझे ${subject} के संबंध में गोपनीय परामर्श चाहिए।`);
+      const story=document.getElementById('cityStoryBox'); story.dataset.pageIndex=idx;
+      story.innerHTML=`<div class="vip-status">${t.online} ${subject}</div><h2>✦ ${subject} — ${t.vip} ✦</h2><p>${isCity?t.vipIntroCity:t.vipIntroTopic}</p><p>${lines}</p><div class="vip-story"><strong style="color:var(--gold);">${t.vipStoryTitle}</strong><p>${isCity?t.vipStoryCity:t.vipStoryTopic}</p></div><div class="vip-actions"><a class="b-call" href="tel:+919116487106">${t.callDirect}</a><a class="b-wa" href="https://wa.me/919116487106?text=${waText}" target="_blank" rel="noopener">${t.wa} — ${subject}</a></div>`;
+    }
     function sendFormWA() {
-      const n = document.getElementById('wName').value || 'Client';
-      const c = document.getElementById('wCity').value || '';
-      const i = document.getElementById('wIssue').value;
-      window.open(`https://wa.me/919116487106?text=${encodeURIComponent('नमस्ते पंडित ऋषिराज शास्त्री जी,\nनाम: '+n+'\nशहर/देश: '+c+'\nसमस्या: '+i)}`, '_blank', 'noopener');
+      const n=document.getElementById('wName').value||'Client'; const c=document.getElementById('wCity').value||''; const i=document.getElementById('wIssue').value;
+      const msg=currentLang==='en'?`Hello Pandit Rishiraj Shastri Ji,\nName: ${n}\nCity/Country: ${c}\nConcern: ${i}`:currentLang==='pa'?`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ,\nਨਾਮ: ${n}\nਸ਼ਹਿਰ/ਦੇਸ਼: ${c}\nਸਮੱਸਿਆ: ${i}`:`नमस्ते पंडित ऋषिराज शास्त्री जी,\nनाम: ${n}\nशहर/देश: ${c}\nसमस्या: ${i}`;
+      window.open(`https://wa.me/919116487106?text=${encodeURIComponent(msg)}`,'_blank','noopener');
     }
+    // Apply the default Hindi language on first load.
+    applyLanguage('hi');
+
   </script>
 </body>
 </html>
