@@ -172,6 +172,35 @@
       #seoStack,#seoStack::before,.reviews-aura::before,.faq-section::before,.faq-section::after { animation:none !important; }
     }
 
+
+    /* PERFORMANCE MODE: static, lightweight decoration; avoid paint-heavy effects on phones */
+    *, *::before, *::after { scroll-behavior:auto; }
+    header.site-header { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    .om-badge, .card, .frame, .b-call, .b-wa, .float-call, .float-wa, .seo-row,
+    .trust-strip .box, .reviews-aura .box, .faq-section .box, .faq-section details {
+      box-shadow:none !important; filter:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+    }
+    .hero::before, #srvGrid::before, #srvGrid::after, #seoStack::before, .faq-section::before, .faq-section::after {
+      animation:none !important; filter:none !important; opacity:.22 !important;
+    }
+    .hero::after { animation:none !important; box-shadow:none !important; opacity:.55; }
+    #srvGrid .card, #srvGrid .card::after, #seoStack, .reviews-aura::before { animation:none !important; }
+    #srvGrid .card::after { display:none !important; }
+    #seoStack { background:linear-gradient(120deg,rgba(22,10,40,.30),rgba(5,40,35,.22),rgba(54,25,9,.25)); }
+    .seo-row, .trust-strip .box, .reviews-aura .box { background:rgba(255,255,255,.065) !important; }
+    .p-btn, .float-call, .float-wa { animation:none !important; }
+    .ticker-hi, .ticker-en { animation-duration:38s; }
+    .vip-page { display:block; border:2px solid #F5C84C; border-radius:22px; padding:22px; margin:0 0 30px;
+      background:linear-gradient(145deg,#210817,#09040a); box-shadow:none !important; scroll-margin-top:100px; }
+    .vip-status { display:inline-block; color:#A7F3D0; background:rgba(37,211,102,.2); border:1px solid rgba(167,243,208,.62);
+      border-radius:30px; padding:8px 13px; font-size:13px; font-weight:800; margin-bottom:15px; }
+    .vip-page h2 { color:#F5C84C; font-size:clamp(20px,4vw,27px); margin-bottom:12px; }
+    .vip-page p { color:#DED6CA; line-height:1.8; margin:10px 0; }
+    .vip-story { border-left:3px solid #F5C84C; padding:10px 14px; margin:16px 0; background:rgba(245,200,76,.07); border-radius:0 12px 12px 0; }
+    .vip-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .vip-actions a { text-decoration:none; border-radius:50px; height:52px; min-height:52px; box-sizing:border-box; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; }
+    @media(max-width:600px){ .vip-page{padding:17px;} .vip-actions a{flex:1;text-align:center;min-width:0;} }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none !important;transition:none !important;} }
   </style>
 </head>
 <body class="th-0">
@@ -208,7 +237,7 @@
   </section>
 
   <div class="wrap" id="mainContainer">
-    <div id="cityStoryBox" class="box" style="display:none; margin-bottom:35px; border:2px solid var(--gold);"></div>
+    <div id="cityStoryBox" class="box" hidden style="display:none; margin-bottom:35px; border:2px solid var(--gold);"></div>
 
     <h2 class="sec-title">प्रमुख समाधान एवं विशेष सेवाएं</h2>
     <div class="grid" id="srvGrid"></div>
@@ -342,13 +371,44 @@
 
     function loadDynamicPage(idx) {
       const title = all58Pages[idx];
+      if (!title) return;
       document.body.className = 'th-' + (idx % 5);
       document.title = title + " | पंडित ऋषिराज शास्त्री जी (+91 91164 87106)";
-      document.getElementById('dynTitle').innerHTML = `${title} — <span>पंडित ऋषिराज शास्त्री जी द्वारा सटीक समाधान</span>`;
       const story = document.getElementById('cityStoryBox');
+      // Keep the homepage hero headline and its primary Call/WhatsApp buttons unchanged.
+      // The VIP panel is shown only after a directory item is selected.
+      if (title === 'Home Page') {
+        story.style.display = 'none';
+        story.hidden = true;
+        document.querySelector('.hero').scrollIntoView({ behavior: 'auto', block: 'start' });
+        return;
+      }
+      const isCity = /^Astrologer in /i.test(title);
+      const subject = title;
+      const topic = isCity
+        ? `${title} में रहने वाले लोगों के लिए घर बैठे गोपनीय ऑनलाइन परामर्श उपलब्ध है।`
+        : `${title} से जुड़ी परिस्थिति को समझकर रिश्तों, परिवार या करियर से जुड़े अगले व्यावहारिक कदमों पर मार्गदर्शन लिया जा सकता है।`;
+      const message = isCity
+        ? `आपकी स्थानीय परिस्थिति, समय और पारिवारिक पृष्ठभूमि को ध्यान से समझकर बातचीत की जाएगी।\nआप अपनी समस्या फोन या WhatsApp पर साझा कर सकते हैं।\nपरामर्श का उद्देश्य आपको शांतिपूर्वक विकल्प समझने और सोच-समझकर निर्णय लेने में सहायता देना है।`
+        : `सबसे पहले आपकी पूरी बात और समस्या की पृष्ठभूमि समझी जाएगी।\nफिर आपकी परिस्थिति के अनुसार पारंपरिक मार्गदर्शन और व्यावहारिक विकल्प बताए जाएंगे।\nहर बातचीत को निजी रखा जाएगा और निर्णय लेने का अधिकार हमेशा आपका रहेगा।`;
+      const experience = isCity
+        ? `${title} से जुड़े परिवार अपनी परिस्थिति, विवाह और आपसी रिश्तों की चुनौतियों पर गोपनीय मार्गदर्शन ले सकते हैं। शास्त्री जी पहले उनकी बात ध्यान से समझते हैं, फिर पारंपरिक वैदिक दृष्टिकोण और व्यावहारिक संवाद के विकल्प साझा करते हैं।`
+        : `${title} जैसी परिस्थिति में व्यक्ति अपनी समस्या और उससे जुड़ी पृष्ठभूमि साझा कर सकते हैं। शास्त्री जी परिस्थिति को समझकर पारंपरिक वैदिक मार्गदर्शन और व्यावहारिक अगले कदमों पर चर्चा करते हैं।`;
+      const waText = encodeURIComponent(`नमस्ते पंडित ऋषिराज शास्त्री जी, मुझे ${subject} के संबंध में गोपनीय परामर्श चाहिए। कृपया संपर्क करें।`);
+      story.className = 'vip-page';
+      story.hidden = false;
       story.style.display = 'block';
-      story.innerHTML = `<h2 style="color:var(--gold); margin-bottom:10px;">✦ ${title} — विशेष वैदिक मार्गदर्शन ✦</h2><p style="color:var(--dim); font-size:14.5px; margin-bottom:14px;"><strong>${title}</strong> से जुड़े परिवारों और युवाओं के लिए पंडित ऋषिराज शास्त्री जी 100% गोपनीय और सिद्ध शास्त्रीय समाधान प्रदान करते हैं। चाहे प्रेम विवाह में रुकावट हो, रूठे हुए प्यार को वापस पाना हो, पति-पत्नी में तनाव हो या कारोबार की बाधा—घर बैठे फोन या व्हाट्सएप पर सीधा जुड़ें।</p><div class="pill-btns"><a href="tel:+919116487106" class="p-btn b-call">☎ Call Now</a><a href="https://wa.me/919116487106?text=${encodeURIComponent("Namaste, main " + title + " page se sampark kar raha hoon.")}" target="_blank" class="p-btn b-wa">💬 WhatsApp</a></div>`;
-      document.getElementById('cityStoryBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      story.innerHTML = `
+        <div class="vip-status">🟢 Online Consultation Available for ${subject}</div>
+        <h2>✦ ${subject} — VIP विशेष परामर्श ✦</h2>
+        <p>${topic}</p>
+        <p>${message.replace(/\n/g, '<br>')}</p>
+        <div class="vip-story"><strong style="color:var(--gold);">✦ वास्तविक समाधान अनुभव ✦</strong><p>${experience}</p></div>
+        <div class="vip-actions">
+          <a class="b-call" href="tel:+919116487106">☎ सीधे Call करें</a>
+          <a class="b-wa" href="https://wa.me/919116487106?text=${waText}" target="_blank" rel="noopener">💬 ${subject} के लिए WhatsApp</a>
+        </div>`;
+      story.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
 
 
