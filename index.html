@@ -249,4 +249,22 @@
       if (tab === 'home') document.getElementById('cityStoryBox').style.display = 'none';
     }
 
-    function setLang(lang, btn) {
+        function setLang(lang, btn) {
+      document.querySelectorAll('.lang-box button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tr').forEach(el => {
+        const val = el.getAttribute('data-' + lang);
+        if (val) el.innerHTML = val;
+      });
+    }
+
+    function sendFormWA() {
+      const n = document.getElementById('wName').value || 'Client';
+      const c = document.getElementById('wCity').value || '';
+      const i = document.getElementById('wIssue').value;
+      window.open(`https://wa.me{encodeURIComponent('नमस्ते पंडित ऋषिराज शास्त्री जी,\nनाम: '+n+'\nशहर/देश: '+c+'\nसमस्या: '+i)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
+
