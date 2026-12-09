@@ -277,6 +277,33 @@
     @media(max-width:600px){ body::before,body::after{animation:none !important;opacity:.17;} }
     @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none !important;}}
 
+
+
+    /* WHITE-GLARE FIX: dark royal glass surfaces with restrained gold highlights. */
+    .lang-box { background: rgba(12, 4, 9, 0.88) !important; }
+    .seo-row, .kw-item, .box, .trust-strip .box, .reviews-aura .box, .faq-section .box {
+      background: linear-gradient(135deg, rgba(12, 4, 9, 0.88), rgba(245, 200, 76, 0.10)) !important;
+    }
+    #seoStack .seo-row { background: linear-gradient(135deg, rgba(12, 4, 9, 0.88), rgba(245, 200, 76, 0.10)) !important; }
+    .seo-row, .trust-strip .box, .reviews-aura .box, .faq-section .box {
+      box-shadow: inset 0 0 0 1px rgba(245, 200, 76, 0.10) !important;
+    }
+    .seo-row::before, .seo-row::after, .box::before, .box::after {
+      background-color: transparent;
+    }
+
+    /* Keep page-wide theme layers behind all content during scroll. */
+    body { position: relative; isolation: isolate; }
+    body::before, body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-repeat: repeat;
+    }
+    body > * { position: relative; z-index: 1; }
+    body > .float-call, body > .float-wa { z-index: 9999; }
+    header.site-header { z-index: 1000; }
+    @media (max-width: 600px) {
+      body::before, body::after { animation: none !important; opacity: .14; }
+    }
   </style>
 </head>
 <body class="th-0">
