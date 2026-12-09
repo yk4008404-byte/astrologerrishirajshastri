@@ -218,10 +218,10 @@
 
     /* PERFORMANCE MODE: static, lightweight decoration; avoid paint-heavy effects on phones */
     *, *::before, *::after { scroll-behavior:auto; }
-    header.site-header { -webkit-}
+    header.site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
     .om-badge, .card, .frame, .b-call, .b-wa, .float-call, .float-wa, .seo-row,
     .trust-strip .box, .reviews-aura .box, .faq-section .box, .faq-section details {
-      box-shadow:none !important; filter:none !important; -webkit-}
+      box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
     .hero::before, #srvGrid::before, #srvGrid::after, #seoStack::before, .faq-section::before, .faq-section::after {
       animation:none !important; filter:none !important; opacity:.22 !important;
     }
@@ -392,7 +392,38 @@
       .vip-actions .b-call,.vip-actions .b-wa { transform:none !important; }
     }
 
-  </style>
+  
+
+    /* FINAL SCROLL WHITE-GLARE FIX: keep the browser overscroll canvas dark. */
+    html {
+      min-height: 100%;
+      background-color: #090308 !important;
+      color-scheme: dark;
+      overscroll-behavior-y: none;
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: #090308 !important;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      overscroll-behavior-y: none;
+    }
+    body::before, body::after {
+      position: fixed !important;
+      inset: 0 !important;
+      pointer-events: none !important;
+    }
+    /* Keep all page sections transparent over the dark theme canvas. */
+    main, .wrap, section, footer, .section-inner {
+      background-color: transparent;
+    }
+    @media (max-width: 700px) {
+      html, body { background-color: #090308 !important; }
+      body { background-attachment: scroll !important; }
+    }
+
+</style>
 </head>
 <body class="th-0">
   <header class="site-header">
