@@ -218,10 +218,10 @@
 
     /* PERFORMANCE MODE: static, lightweight decoration; avoid paint-heavy effects on phones */
     *, *::before, *::after { scroll-behavior:auto; }
-    header.site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    header.site-header { -webkit-}
     .om-badge, .card, .frame, .b-call, .b-wa, .float-call, .float-wa, .seo-row,
     .trust-strip .box, .reviews-aura .box, .faq-section .box, .faq-section details {
-      box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+      box-shadow:none !important; filter:none !important; -webkit-}
     .hero::before, #srvGrid::before, #srvGrid::after, #seoStack::before, .faq-section::before, .faq-section::after {
       animation:none !important; filter:none !important; opacity:.22 !important;
     }
@@ -304,12 +304,11 @@
 
 
     /* FINAL VIP + COSMIC BACKGROUND OVERRIDES: CSS-only, no JS particles. */
-    header.site-header { background:#090308 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    header.site-header { background:#090308 !important; }
     .lang-box { background:#090308 !important; }
     .card, .seo-row, .kw-item, .box, .trust-strip .box, .reviews-aura .box,
     .faq-section .box, .faq-section details {
       background:linear-gradient(145deg, #090308 0%, #100710 72%, rgba(245,200,76,.10) 100%) !important;
-      backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
     }
     .vip-page {
       background:rgba(8, 2, 6, 0.35) !important;
@@ -393,37 +392,45 @@
     }
 
   
+    /* Requested layout: keep the language selector on its own line below the brand. */
+    header.site-header { flex-direction: column; justify-content: center; align-items: center; gap: 9px; }
+    header.site-header .brand { width: 100%; justify-content: center; }
+    header.site-header .lang-box { align-self: center; max-width: 100%; flex-wrap: nowrap; }
+    /* Nine compact statistic cards with smooth rolling counters. */
+    .stats-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px !important; margin:38px 0 !important; }
+    .stats-grid .stat-card { min-width:0; text-align:center; padding:18px 10px; }
+    .stats-grid .stat-card h3 { color:var(--gold); font-size:clamp(21px,3vw,29px); line-height:1.2; margin:0 0 8px; font-variant-numeric:tabular-nums; }
+    .stats-grid .stat-card p { color:var(--dim); font-size:13px; line-height:1.4; margin:0; }
+    @media(max-width:700px) { .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px !important; } }
+    @media(max-width:360px) { .stats-grid { grid-template-columns:1fr 1fr; } .stats-grid .stat-card { padding:14px 7px; } }
 
-    /* FINAL SCROLL WHITE-GLARE FIX: keep the browser overscroll canvas dark. */
-    html {
-      min-height: 100%;
-      background-color: #090308 !important;
-      color-scheme: dark;
-      overscroll-behavior-y: none;
-    }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      background-color: #090308 !important;
-      background-repeat: no-repeat;
-      background-attachment: scroll;
-      overscroll-behavior-y: none;
-    }
-    body::before, body::after {
-      position: fixed !important;
-      inset: 0 !important;
-      pointer-events: none !important;
-    }
-    /* Keep all page sections transparent over the dark theme canvas. */
-    main, .wrap, section, footer, .section-inner {
-      background-color: transparent;
-    }
-    @media (max-width: 700px) {
-      html, body { background-color: #090308 !important; }
-      body { background-attachment: scroll !important; }
-    }
 
-</style>
+    /* Solid maroon overscroll canvas: prevents white browser overscroll flashes. */
+    html, body {
+      background-color: #0A0308 !important;
+      overscroll-behavior-y: none !important;
+    }
+    html { min-height: 100%; color-scheme: dark; }
+    body { min-height: 100vh; background-attachment: scroll !important; }
+    body::before, body::after { background-color: transparent; }
+    .certificates-section { margin: 42px 0 36px; padding: 28px 18px; border: 1px solid rgba(245,200,76,.45); border-radius: 20px; background: linear-gradient(145deg,#10050b 0%,#1b0812 55%,#090308 100%); box-shadow: 0 12px 35px rgba(0,0,0,.42), inset 0 0 24px rgba(245,200,76,.06); }
+    .certificates-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+    .certificate-card { min-width:0; padding:14px; text-align:center; border:3px solid #C99A32; border-radius:12px; background:linear-gradient(145deg,#2a1609,#10070a 68%,#2a1609); box-shadow:0 0 0 2px #f4d27b, 0 9px 24px rgba(0,0,0,.48), inset 0 0 0 1px #6f4b17; }
+    .certificate-image-button { display:block; width:100%; padding:5px; border:2px solid #E9C46A; background:#090308; cursor:zoom-in; }
+    .certificate-image-button img { display:block; width:100%; height:260px; object-fit:contain; background:#170b0e; }
+    .certificate-title { min-height:42px; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:15px; line-height:1.45; margin:12px 0 8px; }
+    .certificate-view { border:1px solid #E5BC58; border-radius:20px; padding:8px 16px; color:#FFF5D8; background:#3A170D; font-weight:700; cursor:pointer; }
+    .certificate-view:hover { background:#5A260F; }
+    .certificate-lightbox { position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(5,1,4,.97); }
+    .certificate-lightbox.is-open { display:flex; }
+    .certificate-lightbox figure { width:min(96vw,1400px); max-height:92vh; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .certificate-lightbox figure img { max-width:100%; max-height:84vh; object-fit:contain; border:8px ridge #D6A63D; background:#10070a; box-shadow:0 0 35px rgba(245,200,76,.25); }
+    .certificate-lightbox figcaption { color:#F5D98E; text-align:center; font-size:14px; }
+    .certificate-close { position:absolute; top:14px; right:18px; width:44px; height:44px; border:1px solid #E7C15C; border-radius:50%; color:#FFF4D4; background:#2b0c16; font-size:30px; line-height:1; cursor:pointer; }
+    body.lightbox-open { overflow:hidden; }
+    @media(max-width:760px) { .certificates-grid { grid-template-columns:1fr; max-width:520px; } .certificate-image-button img { height:auto; max-height:360px; } .certificates-section { padding:22px 12px; } }
+
+  </style>
 </head>
 <body class="th-0">
   <header class="site-header">
@@ -467,12 +474,17 @@
     <h2 class="sec-title" id="seoHeading">अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र (01 – 06)</h2>
     <div class="seo-stack" id="seoStack"></div>
 
-    <div class="trust-strip" id="trustStrip" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:15px; margin:45px 0;">
-      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">15+ वर्ष</h3><p style="color:var(--dim); font-size:13px;">सिद्ध शास्त्रीय अनुभव</p></div>
-      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">50,000+</h3><p style="color:var(--dim); font-size:13px;">संतुष्ट परिवार (देश-विदेश)</p></div>
-      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">100%</h3><p style="color:var(--dim); font-size:13px;">गोपनीय एवं पक्का समाधान</p></div>
-      <div class="box" style="text-align:center;"><h3 style="color:var(--gold); font-size:26px;">24/7</h3><p style="color:var(--dim); font-size:13px;">USA • UK • Canada • India</p></div>
-    </div>
+    <section class="trust-strip stats-grid" id="trustStrip" aria-label="Consultation statistics">
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="15" data-suffix="+">0</h3><p>वर्ष (अनुभव)</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="20000" data-suffix="+">0</h3><p>Love</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="35000" data-suffix="+">0</h3><p>Marriage</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="15000" data-suffix="+">0</h3><p>Husband Wife Problems</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="21000" data-suffix="+">0</h3><p>Breakup</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="52000" data-suffix="+">0</h3><p>Family Issue</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="25000" data-suffix="+">0</h3><p>Childless Problem</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="36000" data-suffix="+">0</h3><p>Business Advice</p></div>
+      <div class="box stat-card"><h3 class="rolling-counter" data-target="28000" data-suffix="+">0</h3><p>Career &amp; Job</p></div>
+    </section>
 
     <section class="reviews-aura" id="reviewsSection">
     <h2 class="sec-title" id="reviewsHeading">देश-विदेश के संतुष्ट परिवारों के अनुभव</h2>
@@ -483,7 +495,30 @@
     </div>
     </section>
 
-    <h2 class="sec-title" id="keywordsHeading">प्रमुख समाधान एवं टॉप सर्च विषय (01 – 16) — क्लिक करें</h2>
+    <section class="certificates-section" id="certificatesSection" aria-labelledby="certificatesHeading">
+      <h2 class="sec-title" id="certificatesHeading">✦ शास्त्रीय सम्मान एवं प्रमाण पत्र ✦</h2>
+      <div class="certificates-grid">
+        <article class="certificate-card">
+          <button class="certificate-image-button" type="button" onclick="openCertificate('cert1.jpg', 'Best Award 2022')" aria-label="View Best Award certificate full screen"><img src="cert1.jpg" alt="Best Award 2022 certificate for Astro Rishiraj Shastri" loading="lazy"></button>
+          <h3 class="certificate-title">बेस्ट अवॉर्ड 2022</h3>
+          <button class="certificate-view" type="button" onclick="openCertificate('cert1.jpg', 'Best Award 2022')">पूरी स्क्रीन में देखें</button>
+        </article>
+        <article class="certificate-card">
+          <button class="certificate-image-button" type="button" onclick="openCertificate('cert2.jpg', 'International Symposium on Astrological Sciences 2011')" aria-label="View International Symposium certificate full screen"><img src="cert2.jpg" alt="International Symposium on Astrological Sciences 2011 participation certificate" loading="lazy"></button>
+          <h3 class="certificate-title">अंतरराष्ट्रीय ज्योतिषीय विज्ञान संगोष्ठी 2011</h3>
+          <button class="certificate-view" type="button" onclick="openCertificate('cert2.jpg', 'International Symposium on Astrological Sciences 2011')">पूरी स्क्रीन में देखें</button>
+        </article>
+        <article class="certificate-card">
+          <button class="certificate-image-button" type="button" onclick="openCertificate('cert3.jpg', 'Jyotish & Vastu Maha Sammelan 2017')" aria-label="View Jyotish and Vastu certificate full screen"><img src="cert3.jpg" alt="Jyotish and Vastu Maha Sammelan 2017 participation certificate" loading="lazy"></button>
+          <h3 class="certificate-title">ज्योतिष एवं वास्तु महा सम्मेलन 2017</h3>
+          <button class="certificate-view" type="button" onclick="openCertificate('cert3.jpg', 'Jyotish & Vastu Maha Sammelan 2017')">पूरी स्क्रीन में देखें</button>
+        </article>
+      </div>
+    </section>
+    <div id="certificateLightbox" class="certificate-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Certificate full screen viewer" onclick="if(event.target===this) closeCertificate()">
+      <button class="certificate-close" type="button" onclick="closeCertificate()" aria-label="Close certificate">×</button>
+      <figure><img id="certificateLightboxImage" src="" alt=""><figcaption id="certificateLightboxCaption"></figcaption></figure>
+    </div>
     <div id="kwContainer"></div>
 
     <h2 class="sec-title" id="formHeading">सीधा WhatsApp परामर्श फॉर्म</h2>
@@ -499,13 +534,11 @@
       </select>
       <button id="formSubmit" onclick="sendFormWA()" class="p-btn b-wa" style="width:100%; justify-content:center; border:none; cursor:pointer;">💬 WhatsApp पर संदेश भेजें</button>
     </div>
-
-    <h2 class="sec-title" id="directoryHeading">Global Directory — सभी 58 शहर एवं सेवा पेज</h2>
     <div class="dir-grid" id="dir58"></div>
 
     <div id="siteFooter" style="text-align:center; margin-top:45px; padding-top:25px; border-top:1px solid rgba(245,200,76,0.3); color:var(--dim); font-size:13px;">
       <strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>
-      Worldwide Love, Marriage &amp; Family Problem Solution • India • USA • UK • Canada • Australia • UAE<br>
+      Disclaimer: यह परामर्श पारंपरिक भारतीय वैदिक ज्योतिष एवं व्यक्तिगत अनुभव पर आधारित है। हर व्यक्ति की परिस्थिति और ग्रह-दशा के अनुसार परिणाम भिन्न हो सकते हैं।<br>
       © 2026 All Rights Reserved.
     </div>
   </div>
@@ -614,7 +647,7 @@
         dynDesc:'Connect from India or abroad for private guidance on relationship concerns, intercaste marriage, family matters and career challenges.',
         heroCall:'☎ Call Now', heroWA:'WhatsApp Consultation',
         servicesHeading:'Our Specialised Services', seoHeading:'International Consultation & Speciality Centres',
-        reviewsHeading:'Experiences Shared by Families', keywordsHeading:'Popular Consultation Topics (01–16) — Select a Topic',
+        reviewsHeading:'Experiences Shared by Families', certificatesHeading:'✦ Classical Honours & Certificates ✦', keywordsHeading:'Popular Consultation Topics (01–16) — Select a Topic',
         formHeading:'WhatsApp Consultation Form', directoryHeading:'Global Directory — All 58 City & Service Pages',
         trust:['Years of traditional experience','Families served worldwide','Private consultation','Worldwide time-zone support'], stats:['15+ years','50,000+ families','Private & confidential','24/7 worldwide support'],
         reviews:['★★★★★ Priya & Karan (Toronto, Canada)','“We were facing relationship stress in Toronto. The guidance helped us communicate more calmly and consider constructive next steps.”','★★★★★ Rohan Mehta (London, UK)','“Our families had differing views about our marriage. The consultation helped us discuss our concerns more clearly.”','★★★★★ Vikram Patel (New Jersey, USA)','“The discussion helped me review the challenges in my business and consider practical next steps.”'],
@@ -635,7 +668,7 @@
         dynDesc:'रिश्तों, इंटरकास्ट विवाह, पारिवारिक मामलों और करियर की चुनौतियों पर निजी परामर्श के लिए भारत या विदेश से जुड़ें।',
         heroCall:'☎ अभी बात करें', heroWA:'WhatsApp पर जुड़ें',
         servicesHeading:'प्रमुख समाधान एवं विशेष सेवाएं', seoHeading:'अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र',
-        reviewsHeading:'परिवारों द्वारा साझा किए गए अनुभव', keywordsHeading:'प्रमुख समाधान एवं टॉप सर्च विषय (01–16) — क्लिक करें',
+        reviewsHeading:'परिवारों द्वारा साझा किए गए अनुभव', certificatesHeading:'✦ शास्त्रीय सम्मान एवं प्रमाण पत्र ✦', keywordsHeading:'प्रमुख समाधान एवं टॉप सर्च विषय (01–16) — क्लिक करें',
         formHeading:'सीधा WhatsApp परामर्श फॉर्म', directoryHeading:'Global Directory — सभी 58 शहर एवं सेवा पेज',
         trust:['वर्षों का पारंपरिक अनुभव','देश-विदेश के परिवार','निजी एवं गोपनीय परामर्श','अलग-अलग समय क्षेत्रों में सुविधा'], stats:['15+ वर्ष','50,000+ परिवार','100% गोपनीय','24/7 उपलब्धता'],
         reviews:['★★★★★ प्रिया एवं करण (Toronto, Canada)','“टोरंटो में हमारे रिश्ते में तनाव था। बातचीत और मार्गदर्शन से हमें शांतिपूर्वक अपनी स्थिति समझने में मदद मिली।”','★★★★★ रोहन मेहता (London, UK)','“विवाह को लेकर परिवारों की अलग-अलग राय थी। परामर्श से अपनी बात बेहतर ढंग से रखने में मदद मिली।”','★★★★★ विक्रम पटेल (New Jersey, USA)','“चर्चा से मुझे अपने कारोबार की चुनौतियों पर विचार करने और अगले व्यावहारिक कदम समझने में मदद मिली।”'],
@@ -656,7 +689,7 @@
         dynDesc:'ਰਿਸ਼ਤਿਆਂ, ਅੰਤਰਜਾਤੀ ਵਿਆਹ, ਪਰਿਵਾਰਕ ਮਾਮਲਿਆਂ ਅਤੇ ਕਰੀਅਰ ਦੀਆਂ ਚੁਣੌਤੀਆਂ ਲਈ ਭਾਰਤ ਜਾਂ ਵਿਦੇਸ਼ ਤੋਂ ਨਿੱਜੀ ਸਲਾਹ ਲਵੋ।',
         heroCall:'☎ ਹੁਣੇ ਕਾਲ ਕਰੋ', heroWA:'WhatsApp ਰਾਹੀਂ ਜੁੜੋ',
         servicesHeading:'ਮੁੱਖ ਹੱਲ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸੇਵਾਵਾਂ', seoHeading:'ਅੰਤਰਰਾਸ਼ਟਰੀ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸਲਾਹ ਕੇਂਦਰ',
-        reviewsHeading:'ਪਰਿਵਾਰਾਂ ਵੱਲੋਂ ਸਾਂਝੇ ਕੀਤੇ ਤਜਰਬੇ', keywordsHeading:'ਮੁੱਖ ਸਲਾਹ ਵਿਸ਼ੇ (01–16) — ਚੁਣੋ',
+        reviewsHeading:'ਪਰਿਵਾਰਾਂ ਵੱਲੋਂ ਸਾਂਝੇ ਕੀਤੇ ਤਜਰਬੇ', certificatesHeading:'✦ ਸ਼ਾਸਤਰੀ ਸਨਮਾਨ ਅਤੇ ਸਰਟੀਫਿਕੇਟ ✦', keywordsHeading:'ਮੁੱਖ ਸਲਾਹ ਵਿਸ਼ੇ (01–16) — ਚੁਣੋ',
         formHeading:'WhatsApp ਸਲਾਹ ਫਾਰਮ', directoryHeading:'ਗਲੋਬਲ ਡਾਇਰੈਕਟਰੀ — ਸਾਰੇ 58 ਸ਼ਹਿਰ ਅਤੇ ਸੇਵਾ ਪੰਨੇ',
         trust:['ਸਾਲਾਂ ਦਾ ਰਵਾਇਤੀ ਤਜਰਬਾ','ਦੇਸ਼-ਵਿਦੇਸ਼ ਦੇ ਪਰਿਵਾਰ','ਨਿੱਜੀ ਅਤੇ ਗੁਪਤ ਸਲਾਹ','ਵੱਖ-ਵੱਖ ਸਮਾਂ ਖੇਤਰਾਂ ਲਈ ਸਹੂਲਤ'], stats:['15+ ਸਾਲ','50,000+ ਪਰਿਵਾਰ','100% ਗੁਪਤ','24/7 ਉਪਲਬਧਤਾ'],
         reviews:['★★★★★ ਪ੍ਰਿਆ ਅਤੇ ਕਰਨ (Toronto, Canada)','“ਟੋਰਾਂਟੋ ਵਿੱਚ ਸਾਡੇ ਰਿਸ਼ਤੇ ਵਿੱਚ ਤਣਾਅ ਸੀ। ਗੱਲਬਾਤ ਅਤੇ ਮਾਰਗਦਰਸ਼ਨ ਨਾਲ ਸਾਨੂੰ ਆਪਣੀ ਸਥਿਤੀ ਸ਼ਾਂਤੀ ਨਾਲ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”','★★★★★ ਰੋਹਨ ਮਹਿਤਾ (London, UK)','“ਵਿਆਹ ਬਾਰੇ ਦੋਵੇਂ ਪਰਿਵਾਰਾਂ ਦੀ ਰਾਏ ਵੱਖਰੀ ਸੀ। ਸਲਾਹ ਨਾਲ ਆਪਣੀ ਗੱਲ ਵਧੀਆ ਢੰਗ ਨਾਲ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”','★★★★★ ਵਿਕਰਮ ਪਟੇਲ (New Jersey, USA)','“ਚਰਚਾ ਨਾਲ ਮੈਨੂੰ ਆਪਣੇ ਕਾਰੋਬਾਰ ਦੀਆਂ ਚੁਣੌਤੀਆਂ ਬਾਰੇ ਸੋਚਣ ਅਤੇ ਅਗਲੇ ਕਦਮ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਮਿਲੀ।”'],
@@ -713,18 +746,19 @@
       document.getElementById('heroWhatsApp').lastChild.textContent = ' ' + t.heroWA;
       document.getElementById('heroWhatsApp').href = `https://wa.me/919116487106?text=${encodeURIComponent(lang==='en'?'Hello, I would like a private consultation.':lang==='pa'?'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ਨਿੱਜੀ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।':'नमस्ते, मुझे गोपनीय परामर्श चाहिए।')}`;
       document.querySelector('.brand-name').textContent = lang==='en'?'Pandit Rishiraj Shastri Ji':lang==='pa'?'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ':'पंडित ऋषिराज शास्त्री जी';
-      document.querySelectorAll('#trustStrip .box h3').forEach((el,i)=>el.textContent=t.stats[i]);
-      ['servicesHeading','seoHeading','reviewsHeading','keywordsHeading','formHeading','directoryHeading'].forEach((id,i)=>{
-        document.getElementById(id).textContent = [t.servicesHeading,t.seoHeading,t.reviewsHeading,t.keywordsHeading,t.formHeading,t.directoryHeading][i];
+      ['servicesHeading','seoHeading','reviewsHeading','formHeading','certificatesHeading'].forEach((id,i)=>{
+        const heading=document.getElementById(id);
+        if (heading) heading.textContent = [t.servicesHeading,t.seoHeading,t.reviewsHeading,t.formHeading,t.certificatesHeading][i];
       });
-      const trustBoxes = document.querySelectorAll('#trustStrip .box p');
-      trustBoxes.forEach((el,i)=>el.textContent=t.trust[i]);
+      const certTitles = lang==='en' ? ['Best Award 2022','International Symposium on Astrological Sciences 2011','Jyotish & Vastu Maha Sammelan 2017'] : lang==='pa' ? ['ਬੈਸਟ ਐਵਾਰਡ 2022','ਜੋਤਿਸ਼ ਵਿਗਿਆਨ ਅੰਤਰਰਾਸ਼ਟਰੀ ਸਿੰਪੋਜ਼ੀਅਮ 2011','ਜੋਤਿਸ਼ ਅਤੇ ਵਾਸਤੂ ਮਹਾ ਸੰਮੇਲਨ 2017'] : ['बेस्ट अवॉर्ड 2022','अंतरराष्ट्रीय ज्योतिषीय विज्ञान संगोष्ठी 2011','ज्योतिष एवं वास्तु महा सम्मेलन 2017'];
+      document.querySelectorAll('.certificate-title').forEach((el,i)=>{ if(certTitles[i]) el.textContent=certTitles[i]; });
+      document.querySelectorAll('.certificate-view').forEach(el=>el.textContent=lang==='en'?'View Full':lang==='pa'?'ਪੂਰੀ ਸਕ੍ਰੀਨ ਵਿੱਚ ਵੇਖੋ':'पूरी स्क्रीन में देखें');
       const reviewBoxes = document.querySelectorAll('#reviewsSection .box');
       reviewBoxes.forEach((box,i)=>{ const h=box.querySelector('h3'), p=box.querySelector('p'); h.textContent=t.reviews[i*2]; p.textContent=t.reviews[i*2+1]; });
       document.getElementById('wName').placeholder=t.formName;
       document.getElementById('wCity').placeholder=t.formCity;
       document.getElementById('formSubmit').textContent=t.formSubmit;
-      document.getElementById('siteFooter').innerHTML = `<strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>${t.footerLine}<br>© 2026 All Rights Reserved.`;
+      document.getElementById('siteFooter').innerHTML = `<strong style="color:var(--gold); font-size:16px;">पंडित ऋषिराज शास्त्री जी | Pandit Rishiraj Shastri Ji</strong><br>Disclaimer: यह परामर्श पारंपरिक भारतीय वैदिक ज्योतिष एवं व्यक्तिगत अनुभव पर आधारित है। हर व्यक्ति की परिस्थिति और ग्रह-दशा के अनुसार परिणाम भिन्न हो सकते हैं।<br>© 2026 All Rights Reserved.`;
       servicesList.forEach((s,i)=>{ const card=srvEl.children[i]; if(!card)return; const h=card.querySelector('h3'), d=card.querySelector('p'); if(lang==='hi'){h.textContent='✦ '+s.t+' ✦';d.textContent=s.d;} else {h.textContent='✦ '+serviceTranslations[lang][i][0]+' ✦';d.textContent=serviceTranslations[lang][i][1];} const wa=card.querySelector('.b-wa'); wa.textContent=t.wa; wa.href=`https://wa.me/919116487106?text=${encodeURIComponent(lang==='en'?`Hello Pandit Rishiraj Shastri Ji, I would like a consultation about ${s.t}.`:lang==='pa'?`ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ${serviceTranslations.pa[i][0]} ਬਾਰੇ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।`:`नमस्ते, मुझे ${s.t} के लिए परामर्श चाहिए।`)}`; card.querySelector('.b-call').textContent=t.call; });
       seoHubs.forEach((h,i)=>{const row=seoEl.children[i]; if(!row)return; row.querySelector('h3').textContent=(lang==='hi'?h.t:seoTranslations[lang][i]); row.querySelector('.b-call').textContent=t.call; row.querySelector('.b-wa').textContent=t.wa;});
       keywords16.forEach((k,i)=>{const item=kwEl.children[i]; if(!item)return; item.querySelector('span').textContent=lang==='hi'?k:(lang==='en'?keywordTranslations.en[i]:keywordTranslations.pa[i]); item.querySelector('.kw-panel p').textContent=t.formIntro; item.querySelector('.b-call').textContent=t.call; item.querySelector('.b-wa').textContent=t.wa;});
@@ -756,6 +790,82 @@
     }
     // Apply the default Hindi language on first load.
     applyLanguage('hi');
+
+  
+    // Re-trigger all nine rolling counters on every re-entry; reset as soon as the section leaves view.
+    (function initRollingCounters(){
+      const section = document.getElementById('trustStrip');
+      const counters = Array.from(document.querySelectorAll('#trustStrip .rolling-counter'));
+      if (!section || !counters.length) return;
+      const frames = new Map();
+      const formatNumber = value => Math.floor(value).toLocaleString('en-US');
+      const resetCounters = () => {
+        counters.forEach(el => {
+          const frame = frames.get(el);
+          if (frame) cancelAnimationFrame(frame);
+          frames.delete(el);
+          el.textContent = '0';
+          el.dataset.animated = 'false';
+        });
+      };
+      const animateCounter = el => {
+        const previous = frames.get(el);
+        if (previous) cancelAnimationFrame(previous);
+        el.dataset.animated = 'true';
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || '';
+        const duration = 2200;
+        const start = performance.now();
+        const tick = now => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatNumber(target * eased) + suffix;
+          if (progress < 1) frames.set(el, requestAnimationFrame(tick));
+          else { el.textContent = formatNumber(target) + suffix; frames.delete(el); }
+        };
+        frames.set(el, requestAnimationFrame(tick));
+      };
+      if ('IntersectionObserver' in window) {
+        let wasVisible = false;
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.target !== section) return;
+            if (entry.isIntersecting && !wasVisible) {
+              wasVisible = true;
+              counters.forEach(animateCounter);
+            } else if (!entry.isIntersecting && wasVisible) {
+              wasVisible = false;
+              resetCounters();
+            }
+          });
+        }, { threshold: 0.12 });
+        observer.observe(section);
+      } else {
+        counters.forEach(animateCounter);
+      }
+    })();
+
+    // Certificate lightbox: open a selected certificate full-screen and close accessibly.
+    function openCertificate(src, title) {
+      const lightbox = document.getElementById('certificateLightbox');
+      const image = document.getElementById('certificateLightboxImage');
+      const caption = document.getElementById('certificateLightboxCaption');
+      if (!lightbox || !image) return;
+      image.src = src;
+      image.alt = title;
+      caption.textContent = title;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+    }
+    function closeCertificate() {
+      const lightbox = document.getElementById('certificateLightbox');
+      if (!lightbox) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+    }
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCertificate(); });
 
   </script>
 </body>
