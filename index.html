@@ -416,21 +416,100 @@
     .certificates-section { margin: 42px 0 36px; padding: 28px 18px; border: 1px solid rgba(245,200,76,.45); border-radius: 20px; background: linear-gradient(145deg,#10050b 0%,#1b0812 55%,#090308 100%); box-shadow: 0 12px 35px rgba(0,0,0,.42), inset 0 0 24px rgba(245,200,76,.06); }
     .certificates-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
     .certificate-card { min-width:0; padding:14px; text-align:center; border:3px solid #C99A32; border-radius:12px; background:linear-gradient(145deg,#2a1609,#10070a 68%,#2a1609); box-shadow:0 0 0 2px #f4d27b, 0 9px 24px rgba(0,0,0,.48), inset 0 0 0 1px #6f4b17; }
-    .certificate-image-button { display:block; width:100%; padding:5px; border:2px solid #E9C46A; background:#090308; cursor:zoom-in; }
-    .certificate-image-button img { display:block; width:100%; height:260px; object-fit:contain; background:#170b0e; }
     .certificate-title { min-height:42px; display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:15px; line-height:1.45; margin:12px 0 8px; }
-    .certificate-view { border:1px solid #E5BC58; border-radius:20px; padding:8px 16px; color:#FFF5D8; background:#3A170D; font-weight:700; cursor:pointer; }
-    .certificate-view:hover { background:#5A260F; }
-    .certificate-lightbox { position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(5,1,4,.97); }
-    .certificate-lightbox.is-open { display:flex; }
-    .certificate-lightbox figure { width:min(96vw,1400px); max-height:92vh; display:flex; flex-direction:column; align-items:center; gap:10px; }
-    .certificate-lightbox figure img { max-width:100%; max-height:84vh; object-fit:contain; border:8px ridge #D6A63D; background:#10070a; box-shadow:0 0 35px rgba(245,200,76,.25); }
-    .certificate-lightbox figcaption { color:#F5D98E; text-align:center; font-size:14px; }
-    .certificate-close { position:absolute; top:14px; right:18px; width:44px; height:44px; border:1px solid #E7C15C; border-radius:50%; color:#FFF4D4; background:#2b0c16; font-size:30px; line-height:1; cursor:pointer; }
-    body.lightbox-open { overflow:hidden; }
-    @media(max-width:760px) { .certificates-grid { grid-template-columns:1fr; max-width:520px; } .certificate-image-button img { height:auto; max-height:360px; } .certificates-section { padding:22px 12px; } }
+    @media(max-width:760px) { .certificates-grid { grid-template-columns:1fr; max-width:520px; } .certificates-section { padding:22px 12px; } }
 
-  </style>
+  
+    /* Requested refinement: static royal certificate frames (no zoom/lightbox). */
+
+    .certificate-image-frame { width:100%; padding:7px; border:3px solid #D5A43B; outline:2px solid #F6D982; outline-offset:3px; background:#090308; box-shadow:0 0 0 6px #6f4b17, 0 10px 28px rgba(0,0,0,.55), inset 0 0 0 2px #F7D77B; }
+    .certificate-image-frame img { display:block; width:100%; height:auto; object-fit:contain; background:#10070a; }
+    .certificate-card { padding:18px; border:3px double #E7BD5C; box-shadow:0 0 0 2px #7c551c, 0 10px 28px rgba(0,0,0,.48), inset 0 0 0 2px #F6D982; }
+    .certificate-title { margin:18px 0 2px; }
+    .hero-promise { max-width:900px; margin:18px auto 0; padding:15px 18px; color:#F7EBD0; line-height:1.9; font-size:15px; border:1px solid rgba(245,200,76,.48); border-radius:14px; background:linear-gradient(135deg,#1b0812,#0a0308); box-shadow:inset 0 0 18px rgba(245,200,76,.06); }
+    .hero-promise strong, .about-contact strong { color:#F5C84C; }
+    .about-section { margin:30px 0 38px; padding:24px 22px; border:1px solid rgba(245,200,76,.5); border-radius:18px; background:linear-gradient(145deg,#1b0812,#090308); box-shadow:0 10px 28px rgba(0,0,0,.35); }
+    .about-section p { color:#E9DFD0; line-height:1.95; font-size:15px; margin:10px 0; }
+    .about-contact { border-top:1px solid rgba(245,200,76,.28); padding-top:12px; }
+    /* Continuous rotating gold light around every service card. */
+    #srvGrid .card { position:relative; border:2px solid transparent !important; background:linear-gradient(155deg,#1d0914,#080307) padding-box, conic-gradient(from 0deg,#765015,#fff0a6,#b98219,#fff4bf,#8e6418,#f8dc79,#765015) border-box !important; background-size:auto,auto !important; transition:transform .28s ease, box-shadow .28s ease, filter .28s ease; }
+    #srvGrid .card::before { content:""; position:absolute; inset:-3px; border-radius:inherit; padding:3px; pointer-events:none; z-index:2; background:conic-gradient(from 0deg,transparent 0deg,#8e6418 35deg,#fff4bf 65deg,#f5c84c 95deg,transparent 135deg,transparent 210deg,#c28a1b 250deg,#fff0a6 280deg,transparent 320deg); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:serviceBorderOrbit 3.2s linear infinite; }
+    @keyframes serviceBorderOrbit { to { transform:rotate(360deg); } }
+    #srvGrid .card.is-booming { transform:translateY(-5px) scale(1.025); filter:brightness(1.18); box-shadow:0 0 0 3px rgba(255,220,112,.45),0 0 28px 10px rgba(245,200,76,.52),0 16px 34px rgba(0,0,0,.6) !important; }
+    #srvGrid .card.is-booming::before { animation-duration:.85s; filter:brightness(1.55); }
+    @media(max-width:760px){ .hero-promise{font-size:14px;padding:13px;} .about-section{padding:18px 15px;} .certificate-image-frame img{height:auto;} }
+    @media(prefers-reduced-motion:reduce){ #srvGrid .card::before{animation:none;} #srvGrid .card{transition:none;} }
+
+
+    /* REQUESTED REFINEMENTS: thin rotating outer gold edge only; keep service photos unobstructed. */
+    @property --service-edge-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    #srvGrid .card {
+      position: relative !important;
+      isolation: isolate !important;
+      padding: 2px !important;
+      border: 0 !important;
+      border-radius: 22px !important;
+      overflow: hidden !important;
+      background: conic-gradient(from var(--service-edge-angle),
+        #8d641b 0deg, #f5c84c 42deg, #fff1ad 68deg,
+        #b27b18 112deg, #f9df82 176deg, #8d641b 225deg,
+        #ffe9a0 285deg, #a87519 330deg, #8d641b 360deg) !important;
+      animation: rotateServiceGoldEdge 6s linear infinite !important;
+      transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
+      box-shadow: 0 0 10px rgba(245,200,76,.24), 0 9px 24px rgba(0,0,0,.48) !important;
+    }
+    #srvGrid .card::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 2px !important;
+      z-index: -1 !important;
+      border-radius: 20px !important;
+      background: linear-gradient(155deg,#1d0914,#080307) !important;
+      pointer-events: none !important;
+    }
+    /* Disable the previous full-card sweep so no moving square/light crosses service photos. */
+    #srvGrid .card::after { display: none !important; content: none !important; animation: none !important; }
+    @keyframes rotateServiceGoldEdge { to { --service-edge-angle: 360deg; } }
+    #srvGrid .card.boom-active,
+    #srvGrid .card:active {
+      transform: translateY(-3px) scale(1.012) !important;
+      filter: brightness(1.13) saturate(1.12);
+      animation-duration: 1.15s !important;
+      box-shadow: 0 0 18px rgba(255,221,112,.78), 0 0 34px rgba(245,200,76,.48), 0 12px 28px rgba(0,0,0,.62) !important;
+    }
+    #srvGrid .card.boom-active { animation: rotateServiceGoldEdge 1.15s linear infinite, serviceBoomGlow .52s ease-out 1 !important; }
+    @keyframes serviceBoomGlow {
+      0% { transform: scale(1); }
+      35% { transform: translateY(-3px) scale(1.025); }
+      100% { transform: scale(1.012); }
+    }
+
+    /* Larger, more legible two-line service tickers. */
+    .ticker-wrap { min-height: 42px; padding: 10px 0 !important; font-size: 15px !important; line-height: 1.45 !important; }
+    .ticker-hi, .ticker-en { font-size: 15px !important; font-weight: 700 !important; letter-spacing: .1px; }
+
+    /* Golden blinking contact number in the hero message. */
+    .blinkNum {
+      display: inline-block;
+      color: #ffe08a !important;
+      font-weight: 900 !important;
+      white-space: nowrap;
+      text-shadow: 0 0 5px rgba(255,215,92,.85), 0 0 12px rgba(245,200,76,.8), 0 0 22px rgba(245,200,76,.55);
+      animation: blinkNum 1.2s infinite;
+    }
+    @keyframes blinkNum {
+      0%,100% { opacity: 1; text-shadow: 0 0 5px rgba(255,215,92,.75), 0 0 12px rgba(245,200,76,.7); }
+      50% { opacity: .62; text-shadow: 0 0 10px #ffe08a, 0 0 22px #f5c84c, 0 0 32px rgba(245,200,76,.9); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #srvGrid .card, #srvGrid .card.boom-active, .blinkNum { animation: none !important; }
+    }
+
+</style>
 </head>
 <body class="th-0">
   <header class="site-header">
@@ -459,6 +538,7 @@
     <div id="heroKicker" style="color:var(--gold); font-size:13px; font-weight:700;">✨ 15+ वर्षों का अनुभव • 100% गोपनीय और पक्का समाधान</div>
     <h1 id="dynTitle" class="tr" data-hi="पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का तुरंत और सटीक समाधान</span>" data-en="Get <span>Immediate &amp; Accurate Solutions</span> from Pandit Rishiraj Shastri Ji" data-pa="ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਤੋਂ ਪਾਓ <span>ਹਰ ਔਖੀ ਸਮੱਸਿਆ ਦਾ ਤੁਰੰਤ ਅਤੇ ਸਹੀ ਹੱਲ</span>">पंडित ऋषिराज शास्त्री जी से पाएं <span>हर कठिन समस्या का तुरंत और सटीक समाधान</span></h1>
     <p id="dynDesc">प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन या कारोबार में घाटा — भारत और विदेश (USA, UK, Canada, Australia, UAE) में घर बैठे सीधा जुड़ें।</p>
+    <div class="hero-promise" id="heroPromise">हम आपकी मदद करने के लिए हमेशा मौजूद हैं • <strong>Service Available 24x7 Hours, Anytime-Anywhere!</strong><br>हर तरफ से निराश-हताश हो चुके एक बार हमसे ज़रूर संपर्क करें। हमारा वादा है आपसे, आप निराश नहीं होंगे। खोया प्यार पाएं, प्रेम विवाह, शादी में समस्या, गृह क्लेश, पति-पत्नी में अनबन, पारिवारिक समस्या, विदेश यात्रा व कारोबार की बाधा का तुरंत और गोपनीय समाधान पाएं।<br><strong>संपर्क: पंडित ऋषिराज शास्त्री जी • +91 91164 87106</strong></div>
     <div class="pill-btns">
       <a id="heroCall" href="tel:+919116487106" class="p-btn b-call">☎ अभी बात करें</a>
       <a id="heroWhatsApp" href="https://wa.me/919116487106?text=Namaste%2C%20mujhe%20paramarsh%20chahiye." target="_blank" class="p-btn b-wa"><svg class="wa-brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg> WhatsApp पर जुड़ें</a>
@@ -467,6 +547,11 @@
 
   <div class="wrap" id="mainContainer">
     <div id="cityStoryBox" class="box" hidden style="display:none; margin-bottom:35px; border:2px solid var(--gold);"></div>
+    <section class="about-section" id="aboutSection">
+      <h2 class="sec-title" id="aboutHeading">पंडित ऋषिराज शास्त्री जी के बारे में</h2>
+      <p id="aboutDescription">पंडित ऋषिराज शास्त्री जी एक अनुभवी और प्रसिद्ध वैदिक ज्योतिष विशेषज्ञ हैं, जो अपनी सटीक भविष्यवाणियों और सरल शास्त्रीय उपायों के लिए देश-विदेश में जाने जाते हैं। यदि आप जीवन की किसी भी कठिन समस्या से परेशान हैं, तो पंडित ऋषिराज शास्त्री जी आपकी मदद कर सकते हैं। आप प्रेम विवाह, वैवाहिक जीवन, करियर, व्यापार, धन समस्या, संतान सुख या पारिवारिक कलह जैसी समस्याओं का सटीक समाधान प्राप्त कर सकते हैं। शास्त्री जी जन्म कुंडली विश्लेषण, ग्रह दोष निवारण और प्रभावी वैदिक उपायों के माध्यम से आपकी समस्याओं का सही मार्गदर्शन करते हैं। यदि आप भी अपने जीवन में सुख, शांति और सफलता चाहते हैं, तो आज ही पंडित ऋषिराज शास्त्री जी से संपर्क करें।</p>
+      <p class="about-contact" id="aboutContact">परामर्श के लिए संपर्क करें: <strong>पंडित ऋषिराज शास्त्री जी • +91 91164 87106</strong></p>
+    </section>
 
     <h2 class="sec-title" id="servicesHeading">प्रमुख समाधान एवं विशेष सेवाएं</h2>
     <div class="grid" id="srvGrid"></div>
@@ -499,26 +584,19 @@
       <h2 class="sec-title" id="certificatesHeading">✦ शास्त्रीय सम्मान एवं प्रमाण पत्र ✦</h2>
       <div class="certificates-grid">
         <article class="certificate-card">
-          <button class="certificate-image-button" type="button" onclick="openCertificate('cert1.jpg', 'Best Award 2022')" aria-label="View Best Award certificate full screen"><img src="cert1.jpg" alt="Best Award 2022 certificate for Astro Rishiraj Shastri" loading="lazy"></button>
+          <div class="certificate-image-frame"><img src="cert1.jpg" onerror="certificateImageFallback(this)" alt="Best Award 2022 certificate for Astro Rishiraj Shastri" loading="lazy"></div>
           <h3 class="certificate-title">बेस्ट अवॉर्ड 2022</h3>
-          <button class="certificate-view" type="button" onclick="openCertificate('cert1.jpg', 'Best Award 2022')">पूरी स्क्रीन में देखें</button>
         </article>
         <article class="certificate-card">
-          <button class="certificate-image-button" type="button" onclick="openCertificate('cert2.jpg', 'International Symposium on Astrological Sciences 2011')" aria-label="View International Symposium certificate full screen"><img src="cert2.jpg" alt="International Symposium on Astrological Sciences 2011 participation certificate" loading="lazy"></button>
+          <div class="certificate-image-frame"><img src="cert2.jpg" onerror="certificateImageFallback(this)" alt="International Symposium on Astrological Sciences 2011 participation certificate" loading="lazy"></div>
           <h3 class="certificate-title">अंतरराष्ट्रीय ज्योतिषीय विज्ञान संगोष्ठी 2011</h3>
-          <button class="certificate-view" type="button" onclick="openCertificate('cert2.jpg', 'International Symposium on Astrological Sciences 2011')">पूरी स्क्रीन में देखें</button>
         </article>
         <article class="certificate-card">
-          <button class="certificate-image-button" type="button" onclick="openCertificate('cert3.jpg', 'Jyotish & Vastu Maha Sammelan 2017')" aria-label="View Jyotish and Vastu certificate full screen"><img src="cert3.jpg" alt="Jyotish and Vastu Maha Sammelan 2017 participation certificate" loading="lazy"></button>
+          <div class="certificate-image-frame"><img src="cert3.jpg" onerror="certificateImageFallback(this)" alt="Jyotish and Vastu Maha Sammelan 2017 participation certificate" loading="lazy"></div>
           <h3 class="certificate-title">ज्योतिष एवं वास्तु महा सम्मेलन 2017</h3>
-          <button class="certificate-view" type="button" onclick="openCertificate('cert3.jpg', 'Jyotish & Vastu Maha Sammelan 2017')">पूरी स्क्रीन में देखें</button>
         </article>
       </div>
     </section>
-    <div id="certificateLightbox" class="certificate-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Certificate full screen viewer" onclick="if(event.target===this) closeCertificate()">
-      <button class="certificate-close" type="button" onclick="closeCertificate()" aria-label="Close certificate">×</button>
-      <figure><img id="certificateLightboxImage" src="" alt=""><figcaption id="certificateLightboxCaption"></figcaption></figure>
-    </div>
     <div id="kwContainer"></div>
 
     <h2 class="sec-title" id="formHeading">सीधा WhatsApp परामर्श फॉर्म</h2>
@@ -640,11 +718,12 @@
     let autoEnglishForForeignPage = false;
     const translations = {
       en: {
-        tickerHi:'✨ Private consultation • Guidance for love, marriage, relationship, family and career concerns • Contact directly ✨',
-        tickerEn:'✨ Worldwide Consultation in USA, UK, Canada, Australia, UAE & India • Love, Marriage & Family Guidance ✨',
+        tickerHi:'✨ 100% गोपनीय और पक्का शास्त्रीय समाधान • प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन, तलाक की समस्या, वशीकरण, कारोबार व नौकरी में रुकावट, संतान सुख एवं पारिवारिक शांति — अभी संपर्क करें: +91 91164 87106 ✨',
+        tickerEn:'✨ Trusted Worldwide Consultation in USA, UK, Canada, Australia, UAE & India • Love Problem Solution, Intercaste Love Marriage, Get Your Ex Love Back, Husband Wife Disputes, Stop Divorce, Positive Vashikaran, Business & Career Growth, Family Peace ✨',
         heroKicker:'✨ 15+ years of experience • Private and confidential consultation',
         dynTitle:'Get <span>thoughtful guidance for your important concerns</span> from Pandit Rishiraj Shastri Ji',
         dynDesc:'Connect from India or abroad for private guidance on relationship concerns, intercaste marriage, family matters and career challenges.',
+        heroPromise:`We are always here to help you • <strong>Service Available 24x7 Hours, Anytime-Anywhere!</strong><br>If you feel disappointed or have run out of options, contact us once. We are committed to hearing your concerns with care. Discuss lost love, love marriage, marital concerns, family conflict, relationship disagreements, overseas travel and business obstacles in a private consultation.<br><strong>Contact: Pandit Rishiraj Shastri Ji • <span class="blinkNum">+91 91164 87106</span></strong>`, aboutHeading:'About Pandit Rishiraj Shastri Ji', aboutDescription:`Pandit Rishiraj Shastri Ji is an experienced Vedic astrology practitioner, known for traditional astrological guidance and simple classical remedies. If you are facing a difficult situation in life, you can discuss it with Pandit Rishiraj Shastri Ji. Consultation topics include love marriage, married life, career, business, financial concerns, family matters and concerns related to children. Through birth-chart analysis, discussion of planetary influences and traditional Vedic approaches, he offers guidance based on the circumstances you share. If you are seeking greater clarity, peace and direction in life, contact Pandit Rishiraj Shastri Ji.`, aboutContact:'For consultation, contact: Pandit Rishiraj Shastri Ji • <span class="blinkNum">+91 91164 87106</span>',
         heroCall:'☎ Call Now', heroWA:'WhatsApp Consultation',
         servicesHeading:'Our Specialised Services', seoHeading:'International Consultation & Speciality Centres',
         reviewsHeading:'Experiences Shared by Families', certificatesHeading:'✦ Classical Honours & Certificates ✦', keywordsHeading:'Popular Consultation Topics (01–16) — Select a Topic',
@@ -661,11 +740,12 @@
         vipStoryTopic:'People facing this concern can share the background in a private consultation. The discussion focuses on understanding the situation and considering traditional guidance alongside practical next steps.'
       },
       hi: {
-        tickerHi:'✨ गोपनीय परामर्श • प्रेम, विवाह, रिश्तों, परिवार और करियर से जुड़ी समस्याओं पर मार्गदर्शन • सीधे संपर्क करें ✨',
-        tickerEn:'✨ भारत और विदेश में परामर्श • रिश्ते, विवाह और पारिवारिक मार्गदर्शन ✨',
+        tickerHi:'✨ 100% गोपनीय और पक्का शास्त्रीय समाधान • प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन, तलाक की समस्या, वशीकरण, कारोबार व नौकरी में रुकावट, संतान सुख एवं पारिवारिक शांति — अभी संपर्क करें: +91 91164 87106 ✨',
+        tickerEn:'✨ Trusted Worldwide Consultation in USA, UK, Canada, Australia, UAE & India • Love Problem Solution, Intercaste Love Marriage, Get Your Ex Love Back, Husband Wife Disputes, Stop Divorce, Positive Vashikaran, Business & Career Growth, Family Peace ✨',
         heroKicker:'✨ 15+ वर्षों का अनुभव • निजी एवं गोपनीय परामर्श',
         dynTitle:'पंडित ऋषिराज शास्त्री जी से पाएं <span>अपनी महत्वपूर्ण समस्याओं के लिए उचित मार्गदर्शन</span>',
         dynDesc:'रिश्तों, इंटरकास्ट विवाह, पारिवारिक मामलों और करियर की चुनौतियों पर निजी परामर्श के लिए भारत या विदेश से जुड़ें।',
+        heroPromise:`हम आपकी मदद करने के लिए हमेशा मौजूद हैं • <strong>Service Available 24x7 Hours, Anytime-Anywhere!</strong><br>हर तरफ से निराश-हताश हो चुके एक बार हमसे ज़रूर संपर्क करें। हमारा वादा है आपसे, आप निराश नहीं होंगे। खोया प्यार पाएं, प्रेम विवाह, शादी में समस्या, गृह क्लेश, पति-पत्नी में अनबन, पारिवारिक समस्या, विदेश यात्रा व कारोबार की बाधा का तुरंत और गोपनीय समाधान पाएं।<br><strong>संपर्क: पंडित ऋषिराज शास्त्री जी • <span class="blinkNum">+91 91164 87106</span></strong>`, aboutHeading:'पंडित ऋषिराज शास्त्री जी के बारे में', aboutDescription:`पंडित ऋषिराज शास्त्री जी एक अनुभवी और प्रसिद्ध वैदिक ज्योतिष विशेषज्ञ हैं, जो अपनी सटीक भविष्यवाणियों और सरल शास्त्रीय उपायों के लिए देश-विदेश में जाने जाते हैं। यदि आप जीवन की किसी भी कठिन समस्या से परेशान हैं, तो पंडित ऋषिराज शास्त्री जी आपकी मदद कर सकते हैं। आप प्रेम विवाह, वैवाहिक जीवन, करियर, व्यापार, धन समस्या, संतान सुख या पारिवारिक कलह जैसी समस्याओं का सटीक समाधान प्राप्त कर सकते हैं। शास्त्री जी जन्म कुंडली विश्लेषण, ग्रह दोष निवारण और प्रभावी वैदिक उपायों के माध्यम से आपकी समस्याओं का सही मार्गदर्शन करते हैं। यदि आप भी अपने जीवन में सुख, शांति और सफलता चाहते हैं, तो आज ही पंडित ऋषिराज शास्त्री जी से संपर्क करें।`, aboutContact:'परामर्श के लिए संपर्क करें: पंडित ऋषिराज शास्त्री जी • <span class="blinkNum">+91 91164 87106</span>',
         heroCall:'☎ अभी बात करें', heroWA:'WhatsApp पर जुड़ें',
         servicesHeading:'प्रमुख समाधान एवं विशेष सेवाएं', seoHeading:'अंतरराष्ट्रीय एवं प्रमुख समाधान केंद्र',
         reviewsHeading:'परिवारों द्वारा साझा किए गए अनुभव', certificatesHeading:'✦ शास्त्रीय सम्मान एवं प्रमाण पत्र ✦', keywordsHeading:'प्रमुख समाधान एवं टॉप सर्च विषय (01–16) — क्लिक करें',
@@ -682,11 +762,12 @@
         vipStoryTopic:'इस समस्या से जूझ रहे लोग निजी परामर्श में अपनी परिस्थिति साझा कर सकते हैं। बातचीत में स्थिति को समझकर पारंपरिक मार्गदर्शन और व्यावहारिक अगले कदमों पर चर्चा की जाती है。'
       },
       pa: {
-        tickerHi:'✨ ਨਿੱਜੀ ਸਲਾਹ • ਪਿਆਰ, ਵਿਆਹ, ਰਿਸ਼ਤਿਆਂ, ਪਰਿਵਾਰ ਅਤੇ ਕਰੀਅਰ ਬਾਰੇ ਮਾਰਗਦਰਸ਼ਨ • ਸਿੱਧਾ ਸੰਪਰਕ ਕਰੋ ✨',
-        tickerEn:'✨ ਭਾਰਤ ਅਤੇ ਵਿਦੇਸ਼ਾਂ ਵਿੱਚ ਸਲਾਹ • ਰਿਸ਼ਤੇ, ਵਿਆਹ ਅਤੇ ਪਰਿਵਾਰਕ ਮਾਰਗਦਰਸ਼ਨ ✨',
+        tickerHi:'✨ 100% गोपनीय और पक्का शास्त्रीय समाधान • प्यार में रुकावट, इंटरकास्ट लव मैरिज, रूठे प्यार को वापस पाना, पति-पत्नी अनबन, तलाक की समस्या, वशीकरण, कारोबार व नौकरी में रुकावट, संतान सुख एवं पारिवारिक शांति — अभी संपर्क करें: +91 91164 87106 ✨',
+        tickerEn:'✨ Trusted Worldwide Consultation in USA, UK, Canada, Australia, UAE & India • Love Problem Solution, Intercaste Love Marriage, Get Your Ex Love Back, Husband Wife Disputes, Stop Divorce, Positive Vashikaran, Business & Career Growth, Family Peace ✨',
         heroKicker:'✨ 15+ ਸਾਲਾਂ ਦਾ ਤਜਰਬਾ • ਨਿੱਜੀ ਅਤੇ ਗੁਪਤ ਸਲਾਹ',
         dynTitle:'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਤੋਂ ਲਵੋ <span>ਆਪਣੀਆਂ ਮਹੱਤਵਪੂਰਨ ਸਮੱਸਿਆਵਾਂ ਲਈ ਸਹੀ ਮਾਰਗਦਰਸ਼ਨ</span>',
         dynDesc:'ਰਿਸ਼ਤਿਆਂ, ਅੰਤਰਜਾਤੀ ਵਿਆਹ, ਪਰਿਵਾਰਕ ਮਾਮਲਿਆਂ ਅਤੇ ਕਰੀਅਰ ਦੀਆਂ ਚੁਣੌਤੀਆਂ ਲਈ ਭਾਰਤ ਜਾਂ ਵਿਦੇਸ਼ ਤੋਂ ਨਿੱਜੀ ਸਲਾਹ ਲਵੋ।',
+        heroPromise:`ਅਸੀਂ ਤੁਹਾਡੀ ਮਦਦ ਲਈ ਹਮੇਸ਼ਾ ਮੌਜੂਦ ਹਾਂ • <strong>Service Available 24x7 Hours, Anytime-Anywhere!</strong><br>ਜੇ ਤੁਸੀਂ ਹਰ ਪਾਸੇ ਤੋਂ ਨਿਰਾਸ਼ ਹੋ, ਤਾਂ ਇੱਕ ਵਾਰ ਸੰਪਰਕ ਜ਼ਰੂਰ ਕਰੋ। ਆਪਣੀ ਗੱਲ ਨਿੱਜੀ ਤੌਰ ’ਤੇ ਸਾਂਝੀ ਕਰੋ। ਪਿਆਰ, ਲਵ ਮੈਰਿਜ, ਵਿਆਹਕ ਜੀਵਨ, ਘਰੇਲੂ ਕਲੇਸ਼, ਪਤੀ-ਪਤਨੀ ਦੇ ਮਤਭੇਦ, ਪਰਿਵਾਰਕ ਸਮੱਸਿਆਵਾਂ, ਵਿਦੇਸ਼ ਯਾਤਰਾ ਅਤੇ ਕਾਰੋਬਾਰ ਦੀਆਂ ਰੁਕਾਵਟਾਂ ਬਾਰੇ ਸਲਾਹ ਲਵੋ।<br><strong>ਸੰਪਰਕ: ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ • <span class="blinkNum">+91 91164 87106</span></strong>`, aboutHeading:'ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਬਾਰੇ', aboutDescription:`ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਇੱਕ ਤਜਰਬੇਕਾਰ ਵੈਦਿਕ ਜੋਤਿਸ਼ ਮਾਰਗਦਰਸ਼ਕ ਹਨ, ਜੋ ਰਵਾਇਤੀ ਜੋਤਿਸ਼ੀ ਸਲਾਹ ਅਤੇ ਸਧਾਰਣ ਸ਼ਾਸਤਰੀ ਉਪਾਵਾਂ ਲਈ ਜਾਣੇ ਜਾਂਦੇ ਹਨ। ਜੇ ਤੁਸੀਂ ਜੀਵਨ ਦੀ ਕਿਸੇ ਮੁਸ਼ਕਲ ਸਥਿਤੀ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਆਪਣੀ ਗੱਲ ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਨਾਲ ਸਾਂਝੀ ਕਰ ਸਕਦੇ ਹੋ। ਪ੍ਰੇਮ ਵਿਆਹ, ਵਿਆਹਕ ਜੀਵਨ, ਕਰੀਅਰ, ਕਾਰੋਬਾਰ, ਆਰਥਿਕ ਚਿੰਤਾਵਾਂ, ਪਰਿਵਾਰਕ ਮਾਮਲਿਆਂ ਅਤੇ ਸੰਤਾਨ ਨਾਲ ਜੁੜੀਆਂ ਚਿੰਤਾਵਾਂ ਬਾਰੇ ਸਲਾਹ ਲਈ ਸੰਪਰਕ ਕਰੋ। ਜਨਮ ਕੁੰਡਲੀ ਦੇ ਵਿਸ਼ਲੇਸ਼ਣ, ਗ੍ਰਹਿ ਪ੍ਰਭਾਵਾਂ ਅਤੇ ਰਵਾਇਤੀ ਵੈਦਿਕ ਤਰੀਕਿਆਂ ਰਾਹੀਂ ਤੁਹਾਡੀ ਸਥਿਤੀ ਅਨੁਸਾਰ ਮਾਰਗਦਰਸ਼ਨ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਹੋਰ ਸਪਸ਼ਟਤਾ ਅਤੇ ਸ਼ਾਂਤੀ ਲਈ ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।`, aboutContact:'ਸਲਾਹ ਲਈ ਸੰਪਰਕ ਕਰੋ: ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ • <span class="blinkNum">+91 91164 87106</span>',
         heroCall:'☎ ਹੁਣੇ ਕਾਲ ਕਰੋ', heroWA:'WhatsApp ਰਾਹੀਂ ਜੁੜੋ',
         servicesHeading:'ਮੁੱਖ ਹੱਲ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸੇਵਾਵਾਂ', seoHeading:'ਅੰਤਰਰਾਸ਼ਟਰੀ ਅਤੇ ਵਿਸ਼ੇਸ਼ ਸਲਾਹ ਕੇਂਦਰ',
         reviewsHeading:'ਪਰਿਵਾਰਾਂ ਵੱਲੋਂ ਸਾਂਝੇ ਕੀਤੇ ਤਜਰਬੇ', certificatesHeading:'✦ ਸ਼ਾਸਤਰੀ ਸਨਮਾਨ ਅਤੇ ਸਰਟੀਫਿਕੇਟ ✦', keywordsHeading:'ਮੁੱਖ ਸਲਾਹ ਵਿਸ਼ੇ (01–16) — ਚੁਣੋ',
@@ -742,6 +823,10 @@
       document.getElementById('heroKicker').textContent = t.heroKicker;
       document.getElementById('dynTitle').innerHTML = t.dynTitle;
       document.getElementById('dynDesc').textContent = t.dynDesc;
+      document.getElementById('heroPromise').innerHTML = t.heroPromise;
+      document.getElementById('aboutHeading').textContent = t.aboutHeading;
+      document.getElementById('aboutDescription').textContent = t.aboutDescription;
+      document.getElementById('aboutContact').textContent = t.aboutContact;
       document.getElementById('heroCall').textContent = t.heroCall;
       document.getElementById('heroWhatsApp').lastChild.textContent = ' ' + t.heroWA;
       document.getElementById('heroWhatsApp').href = `https://wa.me/919116487106?text=${encodeURIComponent(lang==='en'?'Hello, I would like a private consultation.':lang==='pa'?'ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਨੂੰ ਨਿੱਜੀ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।':'नमस्ते, मुझे गोपनीय परामर्श चाहिए।')}`;
@@ -752,7 +837,6 @@
       });
       const certTitles = lang==='en' ? ['Best Award 2022','International Symposium on Astrological Sciences 2011','Jyotish & Vastu Maha Sammelan 2017'] : lang==='pa' ? ['ਬੈਸਟ ਐਵਾਰਡ 2022','ਜੋਤਿਸ਼ ਵਿਗਿਆਨ ਅੰਤਰਰਾਸ਼ਟਰੀ ਸਿੰਪੋਜ਼ੀਅਮ 2011','ਜੋਤਿਸ਼ ਅਤੇ ਵਾਸਤੂ ਮਹਾ ਸੰਮੇਲਨ 2017'] : ['बेस्ट अवॉर्ड 2022','अंतरराष्ट्रीय ज्योतिषीय विज्ञान संगोष्ठी 2011','ज्योतिष एवं वास्तु महा सम्मेलन 2017'];
       document.querySelectorAll('.certificate-title').forEach((el,i)=>{ if(certTitles[i]) el.textContent=certTitles[i]; });
-      document.querySelectorAll('.certificate-view').forEach(el=>el.textContent=lang==='en'?'View Full':lang==='pa'?'ਪੂਰੀ ਸਕ੍ਰੀਨ ਵਿੱਚ ਵੇਖੋ':'पूरी स्क्रीन में देखें');
       const reviewBoxes = document.querySelectorAll('#reviewsSection .box');
       reviewBoxes.forEach((box,i)=>{ const h=box.querySelector('h3'), p=box.querySelector('p'); h.textContent=t.reviews[i*2]; p.textContent=t.reviews[i*2+1]; });
       document.getElementById('wName').placeholder=t.formName;
@@ -781,7 +865,10 @@
       const lines=t.vipLines.join('<br>');
       const waText=encodeURIComponent(currentLang==='en'?`Hello Pandit Rishiraj Shastri Ji, I would like a private consultation about ${title}.`:currentLang==='pa'?`ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਪੰਡਿਤ ਰਿਸ਼ੀਰਾਜ ਸ਼ਾਸਤਰੀ ਜੀ, ਮੈਨੂੰ ${subject} ਬਾਰੇ ਨਿੱਜੀ ਸਲਾਹ ਚਾਹੀਦੀ ਹੈ।`:`नमस्ते पंडित ऋषिराज शास्त्री जी, मुझे ${subject} के संबंध में गोपनीय परामर्श चाहिए।`);
       const story=document.getElementById('cityStoryBox'); story.dataset.pageIndex=idx;
-      story.innerHTML=`<div class="vip-status">${t.online} ${subject}</div><h2>✦ ${subject} — ${t.vip} ✦</h2><p>${isCity?t.vipIntroCity:t.vipIntroTopic}</p><p>${lines}</p><div class="vip-story"><strong style="color:var(--gold);">${t.vipStoryTitle}</strong><p>${isCity?t.vipStoryCity:t.vipStoryTopic}</p></div><div class="vip-actions"><a class="b-call" href="tel:+919116487106">${t.call}</a><a class="b-wa" href="https://wa.me/919116487106?text=${waText}" target="_blank" rel="noopener">💬 ${t.wa}</a></div>`;
+      const aboutPage = title === 'About Shastri Ji';
+      const vipDescription = aboutPage ? t.aboutDescription : (isCity?t.vipIntroCity:t.vipIntroTopic);
+      const vipExtra = aboutPage ? '' : `<p>${lines}</p><div class="vip-story"><strong style="color:var(--gold);">${t.vipStoryTitle}</strong><p>${isCity?t.vipStoryCity:t.vipStoryTopic}</p></div>`;
+      story.innerHTML=`<div class="vip-status">${t.online} ${subject}</div><h2>✦ ${subject} — ${t.vip} ✦</h2><p>${vipDescription}</p>${vipExtra}<div class="vip-actions"><a class="b-call" href="tel:+919116487106">${t.call}</a><a class="b-wa" href="https://wa.me/919116487106?text=${waText}" target="_blank" rel="noopener">💬 ${t.wa}</a></div>`;
     }
     function sendFormWA() {
       const n=document.getElementById('wName').value||'Client'; const c=document.getElementById('wCity').value||''; const i=document.getElementById('wIssue').value;
@@ -845,29 +932,46 @@
       }
     })();
 
-    // Certificate lightbox: open a selected certificate full-screen and close accessibly.
-    function openCertificate(src, title) {
-      const lightbox = document.getElementById('certificateLightbox');
-      const image = document.getElementById('certificateLightboxImage');
-      const caption = document.getElementById('certificateLightboxCaption');
-      if (!lightbox || !image) return;
-      image.src = src;
-      image.alt = title;
-      caption.textContent = title;
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lightbox-open');
-    }
-    function closeCertificate() {
-      const lightbox = document.getElementById('certificateLightbox');
-      if (!lightbox) return;
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('lightbox-open');
-    }
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCertificate(); });
 
-  </script>
+
+
+    // Certificate image fallback: try .jpeg and then .png if the .jpg asset is unavailable.
+    function certificateImageFallback(img) {
+      const base = img.getAttribute('src').replace(/\.(jpg|jpeg|png)$/i, '');
+      const step = Number(img.dataset.fallbackStep || 0);
+      const choices = [base + '.jpeg', base + '.png'];
+      if (step < choices.length) { img.dataset.fallbackStep = String(step + 1); img.src = choices[step]; }
+      else { img.onerror = null; }
+    }
+    // Brief shockwave glow on touch/click of any service card or its image.
+    document.getElementById('srvGrid').addEventListener('pointerdown', event => {
+      const card = event.target.closest('.card');
+      if (!card) return;
+      card.classList.remove('is-booming');
+      void card.offsetWidth;
+      card.classList.add('is-booming');
+      clearTimeout(card._boomTimer);
+      card._boomTimer = setTimeout(() => card.classList.remove('is-booming'), 950);
+    }, { passive:true });
+  
+
+    // Re-trigger a brief glow pulse whenever a service card is touched or clicked.
+    (function attachServiceBoomEffect(){
+      const grid = document.getElementById('srvGrid');
+      if (!grid) return;
+      let pulseTimer;
+      grid.addEventListener('pointerdown', function(event){
+        const card = event.target.closest('.card');
+        if (!card || !grid.contains(card)) return;
+        card.classList.remove('boom-active');
+        void card.offsetWidth;
+        card.classList.add('boom-active');
+        clearTimeout(pulseTimer);
+        pulseTimer = setTimeout(() => card.classList.remove('boom-active'), 620);
+      }, {passive:true});
+    })();
+
+</script>
 </body>
 </html>
 
