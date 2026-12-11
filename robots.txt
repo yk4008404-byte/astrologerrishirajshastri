@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yk4008404-byte.github.io/astrologerrishirajshastri/sitemap.xml
+Sitemap: https://lovebackexpertrishirajshastri.com/sitemap.xml
